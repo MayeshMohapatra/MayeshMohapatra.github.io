@@ -1,1432 +1,442 @@
 <!DOCTYPE html>
-<html lang="en" class="scroll-smooth">
+<html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Mayesh Mohapatra — Research Portfolio</title>
-<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;0,6..72,500;1,6..72,300;1,6..72,400&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,300&display=swap" rel="stylesheet">
-<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
-<style>
-  :root {
-    --bg: #fafaf8;
-    --bg-alt: #f4f3ef;
-    --bg-card: #ffffff;
-    --border: #e5e3dc;
-    --border-strong: #ccc9be;
-    --text: #1a1916;
-    --text-muted: #6b6860;
-    --text-light: #9c9a93;
-    --accent: #2754c5;
-    --accent-light: #edf1fd;
-    --accent-mid: #c4d0f5;
-    --tag-bg: #f0eeea;
-    --tag-text: #4a4840;
-    --green: #1a7a4a;
-    --green-bg: #edf7f2;
-    --amber: #92400e;
-    --amber-bg: #fef3cd;
-    --red: #9f1239;
-    --red-bg: #fef2f2;
-  }
-
-  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-
-  html { font-size: 16px; }
-
-  body {
-    font-family: 'DM Sans', sans-serif;
-    background: var(--bg);
-    color: var(--text);
-    line-height: 1.6;
-    -webkit-font-smoothing: antialiased;
-  }
-
-  /* ─── SCROLLBAR ─── */
-  ::-webkit-scrollbar { width: 6px; }
-  ::-webkit-scrollbar-track { background: var(--bg); }
-  ::-webkit-scrollbar-thumb { background: var(--border-strong); border-radius: 3px; }
-
-  /* ─── NAV ─── */
-  nav {
-    position: fixed; top: 0; left: 0; right: 0;
-    z-index: 100;
-    background: rgba(250,250,248,0.92);
-    backdrop-filter: blur(12px);
-    border-bottom: 1px solid var(--border);
-    height: 56px;
-    display: flex; align-items: center;
-  }
-
-  .nav-inner {
-    max-width: 1100px; margin: 0 auto; width: 100%;
-    padding: 0 32px;
-    display: flex; align-items: center; justify-content: space-between;
-  }
-
-  .nav-logo {
-    font-family: 'Newsreader', serif;
-    font-size: 1.05rem;
-    font-weight: 500;
-    color: var(--text);
-    text-decoration: none;
-    letter-spacing: -0.01em;
-  }
-
-  .nav-links {
-    display: flex; align-items: center; gap: 2px;
-  }
-
-  .nav-links a {
-    font-size: 0.82rem;
-    font-weight: 400;
-    color: var(--text-muted);
-    text-decoration: none;
-    padding: 5px 12px;
-    border-radius: 6px;
-    transition: color 0.15s, background 0.15s;
-  }
-  .nav-links a:hover { color: var(--text); background: var(--bg-alt); }
-
-  .nav-resume {
-    font-size: 0.82rem !important;
-    font-weight: 500 !important;
-    color: var(--accent) !important;
-    border: 1px solid var(--accent-mid) !important;
-    background: var(--accent-light) !important;
-    padding: 5px 14px !important;
-  }
-  .nav-resume:hover { background: var(--accent) !important; color: white !important; }
-
-  /* ─── LAYOUT ─── */
-  .wrapper { max-width: 1100px; margin: 0 auto; padding: 0 32px; }
-
-  section { padding: 96px 0; }
-
-  .section-header {
-    display: flex; align-items: center; gap: 20px;
-    margin-bottom: 56px;
-  }
-  .section-header h2 {
-    font-family: 'Newsreader', serif;
-    font-size: 1.75rem;
-    font-weight: 500;
-    letter-spacing: -0.03em;
-    color: var(--text);
-    white-space: nowrap;
-  }
-  .section-line { flex: 1; height: 1px; background: var(--border); }
-
-  /* ─── HERO ─── */
-  #about {
-    padding-top: 136px;
-    padding-bottom: 80px;
-    min-height: 92vh;
-    display: flex; align-items: center;
-  }
-
-  .hero-inner {
-    display: grid;
-    grid-template-columns: 1fr 320px;
-    gap: 64px;
-    align-items: center;
-  }
-
-  .hero-badge {
-    display: inline-flex; align-items: center; gap: 7px;
-    font-size: 0.75rem;
-    font-weight: 500;
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
-    color: var(--green);
-    background: var(--green-bg);
-    border: 1px solid #a7dcc0;
-    padding: 5px 13px;
-    border-radius: 99px;
-    margin-bottom: 28px;
-  }
-  .hero-badge-dot {
-    width: 6px; height: 6px; border-radius: 50%;
-    background: var(--green);
-    animation: pulse-green 2s ease-in-out infinite;
-  }
-  @keyframes pulse-green {
-    0%, 100% { opacity: 1; transform: scale(1); }
-    50% { opacity: 0.5; transform: scale(0.85); }
-  }
-
-  .hero-name {
-    font-family: 'Newsreader', serif;
-    font-size: clamp(3.2rem, 6vw, 4.6rem);
-    font-weight: 400;
-    letter-spacing: -0.04em;
-    line-height: 1.05;
-    color: var(--text);
-    margin-bottom: 14px;
-  }
-
-  .hero-role-line {
-    font-size: 1.18rem;
-    color: var(--text-muted);
-    font-weight: 300;
-    margin-bottom: 30px;
-    min-height: 1.5em;
-  }
-  .hero-role-text {
-    color: var(--accent);
-    font-weight: 500;
-  }
-  .cursor {
-    display: inline-block;
-    width: 2px; height: 1em;
-    background: var(--accent);
-    margin-left: 2px;
-    vertical-align: text-bottom;
-    animation: blink 1s step-start infinite;
-  }
-  @keyframes blink { 50% { opacity: 0; } }
-
-  .hero-bio {
-    font-size: 1.05rem;
-    color: var(--text-muted);
-    line-height: 1.85;
-    max-width: 580px;
-    margin-bottom: 38px;
-  }
-  .hero-bio strong { color: var(--text); font-weight: 500; }
-
-  .hero-actions {
-    display: flex; gap: 12px; flex-wrap: wrap;
-    margin-bottom: 40px;
-  }
-
-  .btn {
-    display: inline-flex; align-items: center; gap: 7px;
-    font-size: 0.85rem; font-weight: 500;
-    padding: 9px 22px;
-    border-radius: 8px;
-    text-decoration: none;
-    transition: all 0.15s;
-    border: 1px solid transparent;
-    cursor: pointer;
-  }
-  .btn-primary {
-    background: var(--text); color: #fff;
-    border-color: var(--text);
-  }
-  .btn-primary:hover { background: #333; }
-  .btn-ghost {
-    background: transparent; color: var(--text-muted);
-    border-color: var(--border-strong);
-  }
-  .btn-ghost:hover { color: var(--text); border-color: var(--text); background: var(--bg-alt); }
-
-  .hero-socials {
-    display: flex; gap: 16px; align-items: center;
-  }
-  .hero-socials a {
-    width: 34px; height: 34px;
-    display: flex; align-items: center; justify-content: center;
-    border-radius: 8px;
-    border: 1px solid var(--border);
-    color: var(--text-muted);
-    text-decoration: none;
-    font-size: 0.9rem;
-    transition: all 0.15s;
-  }
-  .hero-socials a:hover { color: var(--text); border-color: var(--border-strong); background: var(--bg-alt); }
-
-  /* Hero Visual — canvas */
-  .hero-visual {
-    position: relative;
-    display: flex; align-items: center; justify-content: center;
-  }
-  #hero-canvas {
-    width: 100%;
-    max-width: 320px;
-    height: 340px;
-    display: block;
-  }
-
-  /* Dynamic background — scrolling dot mesh */
-  #bg-canvas {
-    position: fixed;
-    top: 0; left: 0;
-    width: 100%; height: 100%;
-    z-index: 0;
-    pointer-events: none;
-  }
-  .wrapper, nav { position: relative; z-index: 1; }
-  section { position: relative; z-index: 1; }
-
-  /* ─── EXPERIENCE ─── */
-  .timeline { position: relative; padding-left: 24px; }
-  .timeline::before {
-    content: '';
-    position: absolute; left: 0; top: 8px; bottom: 8px;
-    width: 1px; background: var(--border);
-  }
-
-  .timeline-item {
-    position: relative;
-    padding-bottom: 40px;
-  }
-  .timeline-item:last-child { padding-bottom: 0; }
-
-  .timeline-dot {
-    position: absolute; left: -28px; top: 8px;
-    width: 9px; height: 9px;
-    border-radius: 50%;
-    background: var(--bg-card);
-    border: 2px solid var(--border-strong);
-    transition: border-color 0.2s;
-  }
-  .timeline-item:hover .timeline-dot { border-color: var(--accent); }
-
-  .exp-card {
-    background: var(--bg-card);
-    border: 1px solid var(--border);
-    border-radius: 12px;
-    padding: 24px 28px;
-    transition: border-color 0.2s, box-shadow 0.2s;
-  }
-  .exp-card:hover { border-color: var(--border-strong); box-shadow: 0 2px 12px rgba(0,0,0,0.05); }
-
-  .exp-header {
-    display: flex; justify-content: space-between; align-items: flex-start;
-    margin-bottom: 16px;
-    gap: 16px;
-  }
-  .exp-title { font-weight: 600; font-size: 1rem; color: var(--text); }
-  .exp-org { font-size: 0.85rem; color: var(--text-muted); margin-top: 3px; }
-  .exp-date {
-    font-size: 0.75rem; font-weight: 500;
-    color: var(--text-light);
-    background: var(--tag-bg);
-    border: 1px solid var(--border);
-    padding: 3px 10px;
-    border-radius: 6px;
-    white-space: nowrap;
-    flex-shrink: 0;
-  }
-
-  .exp-bullets { list-style: none; }
-  .exp-bullets li {
-    font-size: 0.875rem;
-    color: var(--text-muted);
-    line-height: 1.65;
-    padding: 4px 0;
-    padding-left: 16px;
-    position: relative;
-  }
-  .exp-bullets li::before {
-    content: '—';
-    position: absolute; left: 0;
-    color: var(--border-strong);
-    font-size: 0.8rem;
-  }
-  .exp-bullets strong { color: var(--text); font-weight: 500; }
-  .exp-bullets em { color: var(--text); font-style: normal; font-weight: 500; }
-
-  /* ─── EDUCATION ─── */
-  .edu-cards { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
-
-  .edu-card {
-    background: var(--bg-card);
-    border: 1px solid var(--border);
-    border-radius: 12px;
-    padding: 24px 28px;
-    transition: border-color 0.2s;
-  }
-  .edu-card:hover { border-color: var(--border-strong); }
-
-  .edu-school { font-weight: 600; font-size: 1rem; color: var(--text); margin-bottom: 3px; }
-  .edu-degree { font-size: 0.85rem; color: var(--text-muted); margin-bottom: 12px; }
-  .edu-meta { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 16px; }
-  .edu-tag {
-    font-size: 0.72rem; font-weight: 500;
-    padding: 3px 10px; border-radius: 6px;
-    background: var(--tag-bg); color: var(--tag-text);
-    border: 1px solid var(--border);
-  }
-  .edu-tag.accent { background: var(--accent-light); color: var(--accent); border-color: var(--accent-mid); }
-
-  .edu-courses { display: flex; flex-wrap: wrap; gap: 6px; }
-  .course-pill {
-    font-size: 0.72rem;
-    color: var(--text-muted);
-    background: var(--bg-alt);
-    border: 1px solid var(--border);
-    padding: 4px 10px;
-    border-radius: 6px;
-  }
-
-  /* ─── PROJECTS ─── */
-  .projects-grid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 16px;
-  }
-
-  .project-card {
-    background: var(--bg-card);
-    border: 1px solid var(--border);
-    border-radius: 12px;
-    padding: 24px;
-    display: flex; flex-direction: column;
-    transition: border-color 0.2s, box-shadow 0.2s, transform 0.2s;
-  }
-  .project-card:hover {
-    border-color: var(--border-strong);
-    box-shadow: 0 4px 20px rgba(0,0,0,0.07);
-    transform: translateY(-2px);
-  }
-
-  .project-top {
-    display: flex; justify-content: space-between; align-items: flex-start;
-    margin-bottom: 14px;
-  }
-  .project-date {
-    font-size: 0.7rem; font-weight: 500;
-    color: var(--text-light); text-transform: uppercase; letter-spacing: 0.04em;
-  }
-  .project-links { display: flex; gap: 6px; }
-  .project-link {
-    width: 28px; height: 28px;
-    display: flex; align-items: center; justify-content: center;
-    border-radius: 6px; border: 1px solid var(--border);
-    color: var(--text-muted);
-    text-decoration: none; font-size: 0.8rem;
-    transition: all 0.15s;
-  }
-  .project-link:hover { color: var(--text); border-color: var(--border-strong); background: var(--bg-alt); }
-
-  .project-status {
-    font-size: 0.65rem; font-weight: 600;
-    text-transform: uppercase; letter-spacing: 0.06em;
-    padding: 2px 8px; border-radius: 99px;
-    margin-bottom: 10px;
-    display: inline-block;
-  }
-  .status-active { background: var(--green-bg); color: var(--green); border: 1px solid #a7dcc0; }
-  .status-wip { background: var(--amber-bg); color: var(--amber); border: 1px solid #fbbf24; }
-  .status-done { background: var(--tag-bg); color: var(--tag-text); border: 1px solid var(--border); }
-
-  .project-title { font-weight: 600; font-size: 0.95rem; color: var(--text); margin-bottom: 10px; }
-
-  .project-bullets { list-style: none; flex: 1; margin-bottom: 16px; }
-  .project-bullets li {
-    font-size: 0.82rem;
-    color: var(--text-muted);
-    line-height: 1.6;
-    padding: 2px 0;
-    padding-left: 13px;
-    position: relative;
-  }
-  .project-bullets li::before {
-    content: '·';
-    position: absolute; left: 0;
-    color: var(--accent); font-size: 1rem;
-    line-height: 1.5;
-  }
-  .project-bullets strong { color: var(--text); font-weight: 500; }
-
-  .tech-tags { display: flex; flex-wrap: wrap; gap: 5px; margin-top: auto; }
-  .tech-tag {
-    font-size: 0.68rem; font-weight: 500;
-    color: var(--tag-text);
-    background: var(--tag-bg);
-    border: 1px solid var(--border);
-    padding: 3px 8px; border-radius: 5px;
-  }
-  .tech-tag.primary { background: var(--accent-light); color: var(--accent); border-color: var(--accent-mid); }
-
-  /* ─── PUBLICATIONS ─── */
-  .pub-list { display: flex; flex-direction: column; gap: 10px; }
-
-  .pub-card {
-    display: block;
-    background: var(--bg-card);
-    border: 1px solid var(--border);
-    border-radius: 10px;
-    padding: 20px 24px;
-    text-decoration: none;
-    transition: all 0.15s;
-    display: flex; align-items: flex-start; gap: 16px;
-  }
-  .pub-card:hover { border-color: var(--border-strong); background: var(--bg-alt); }
-
-  .pub-num {
-    font-family: 'Newsreader', serif;
-    font-size: 1.1rem; color: var(--text-light);
-    flex-shrink: 0; padding-top: 1px;
-  }
-  .pub-content { flex: 1; }
-  .pub-title { font-weight: 500; font-size: 0.9rem; color: var(--text); line-height: 1.5; margin-bottom: 6px; }
-  .pub-meta { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
-  .pub-venue {
-    font-size: 0.78rem; color: var(--text-muted); font-style: italic;
-  }
-  .pub-badge {
-    font-size: 0.65rem; font-weight: 600;
-    text-transform: uppercase; letter-spacing: 0.05em;
-    background: var(--accent-light); color: var(--accent);
-    border: 1px solid var(--accent-mid);
-    padding: 2px 8px; border-radius: 99px;
-  }
-  .pub-arrow { color: var(--text-light); font-size: 0.8rem; transition: transform 0.15s; flex-shrink: 0; padding-top: 3px; }
-  .pub-card:hover .pub-arrow { transform: translateX(3px); color: var(--accent); }
-
-  /* ─── SKILLS ─── */
-  .skills-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 32px; }
-
-  .skill-group h3 {
-    font-size: 0.72rem;
-    font-weight: 600;
-    text-transform: uppercase;
-    letter-spacing: 0.08em;
-    color: var(--text-light);
-    margin-bottom: 14px;
-    padding-bottom: 10px;
-    border-bottom: 1px solid var(--border);
-  }
-  .skill-tags { display: flex; flex-wrap: wrap; gap: 8px; }
-  .skill-tag {
-    font-size: 0.82rem; font-weight: 400;
-    color: var(--tag-text);
-    background: var(--bg-card);
-    border: 1px solid var(--border);
-    padding: 5px 13px; border-radius: 7px;
-    cursor: default;
-    transition: all 0.15s;
-  }
-  .skill-tag:hover { border-color: var(--accent-mid); color: var(--accent); background: var(--accent-light); }
-  .skill-tag.highlight { background: var(--accent-light); color: var(--accent); border-color: var(--accent-mid); }
-
-  /* ─── CONTACT ─── */
-  #contact {
-    background: var(--bg-alt);
-    border-top: 1px solid var(--border);
-    padding: 80px 0;
-  }
-  .contact-inner { max-width: 560px; }
-  .contact-inner h2 {
-    font-family: 'Newsreader', serif;
-    font-size: 2rem; font-weight: 400;
-    letter-spacing: -0.04em;
-    margin-bottom: 12px;
-  }
-  .contact-inner p { font-size: 0.9rem; color: var(--text-muted); line-height: 1.7; margin-bottom: 32px; }
-  .contact-inner strong { color: var(--text); font-weight: 500; }
-  .contact-links { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 64px; }
-
-  .footer-line {
-    display: flex; justify-content: space-between; align-items: center;
-    padding-top: 24px; border-top: 1px solid var(--border);
-    font-size: 0.78rem; color: var(--text-light);
-  }
-
-  /* ─── MOBILE ─── */
-  .mobile-menu-btn {
-    display: none;
-    background: none; border: none; cursor: pointer;
-    color: var(--text-muted); font-size: 1.1rem; padding: 4px;
-  }
-
-  @media (max-width: 900px) {
-    .hero-inner { grid-template-columns: 1fr; gap: 40px; }
-    .hero-visual { display: none; }
-    .edu-cards { grid-template-columns: 1fr; }
-    .projects-grid { grid-template-columns: 1fr 1fr; }
-    .skills-grid { grid-template-columns: 1fr; }
-    .nav-links a:not(.nav-resume):not(:nth-last-child(-n+2)) { display: none; }
-  }
-  @media (max-width: 640px) {
-    .wrapper { padding: 0 20px; }
-    section { padding: 72px 0; }
-    .hero-name { font-size: 2.5rem; }
-    .projects-grid { grid-template-columns: 1fr; }
-    .hero-actions { flex-direction: column; }
-    .hero-actions .btn { width: 100%; justify-content: center; }
-    .contact-links { flex-direction: column; }
-    .nav-links { display: none; }
-    .mobile-menu-btn { display: block; }
-  }
-</style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mayesh Mohapatra</title>
+<meta name="description" content="Mayesh Mohapatra: M.S. Computer Science at Texas A&amp;M. Computer vision, generative models and agentic AI for science.">
+<meta property="og:title" content="Mayesh Mohapatra">
+<meta property="og:description" content="Computer vision, generative models and agentic AI for science. M.S. CS, Texas A&amp;M, May 2027.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://mayeshmohapatra.github.io/">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,500;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
+<script>
+  // apply saved theme before paint
+  (function () {
+    var t = localStorage.getItem('theme');
+    if (t) document.documentElement.setAttribute('data-theme', t);
+  })();
+</script>
 </head>
-
 <body>
 
-<!-- Background canvas -->
-<canvas id="bg-canvas"></canvas>
+<a class="skip" href="#main">Skip to content</a>
 
-<!-- ─── NAVIGATION ─── -->
-<nav id="navbar">
-  <div class="nav-inner">
-    <a href="#about" class="nav-logo">Mayesh Mohapatra</a>
-    <div class="nav-links">
+<header class="top">
+  <div class="wrap top-inner">
+    <a class="brand" href="#">Mayesh Mohapatra</a>
+    <nav class="nav" aria-label="Sections">
+      <a href="#research">Research</a>
       <a href="#experience">Experience</a>
-      <a href="#education">Education</a>
       <a href="#projects">Projects</a>
       <a href="#publications">Publications</a>
-      <a href="#skills">Skills</a>
-      <a href="#contact">Contact</a>
-      <a href="Mohapatra_Mayesh.pdf" target="_blank" class="btn nav-resume">
-        <i class="fas fa-file-alt"></i> Resume
-      </a>
-    </div>
-    <button class="mobile-menu-btn" onclick="toggleMobileMenu()"><i class="fas fa-bars"></i></button>
+      <a href="Mohapatra_Mayesh.pdf" target="_blank" rel="noopener">CV</a>
+      <button class="theme" type="button" aria-label="Toggle dark mode" title="Toggle dark mode">
+        <svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true"><circle cx="10" cy="10" r="7.25" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M10 2.75a7.25 7.25 0 0 1 0 14.5z" fill="currentColor"/></svg>
+      </button>
+    </nav>
   </div>
-</nav>
+</header>
 
-<!-- ─── HERO ─── -->
-<section id="about">
-  <div class="wrapper">
-    <div class="hero-inner">
+<main id="main">
 
-      <div class="hero-left">
-        <div class="hero-badge">
-          <div class="hero-badge-dot"></div>
-          Open to Research &amp; Industry Roles
-        </div>
+<!-- ───────── intro ───────── -->
+<section class="intro wrap">
+  <h1>Mayesh Mohapatra</h1>
+  <p class="lede">I build computer vision systems that recover structure from sparse, noisy observations, and AI agents that help scientists put them to use.</p>
+  <div class="intro-body">
+    <p>I'm an M.S. Computer Science student at Texas A&amp;M, graduating in May 2027. With Prof. Cheng Zhang I research computer vision and agentic AI for biodiversity science, along with diffusion models and 3D human reconstruction. With Prof. Reza Avazmohammadi I reconstruct 3D cardiac geometry from routine MRI. Before grad school I spent two years at IISc and ISRO building cyclone detection on satellite imagery that is now used for near-real-time monitoring.</p>
+    <p class="status"><span class="dot" aria-hidden="true"></span>Looking for full-time roles in AI research, applied AI and ML engineering, starting mid-2027.</p>
+  </div>
+  <ul class="links">
+    <li><a href="mailto:mayesh@tamu.edu">Email</a></li>
+    <li><a href="Mohapatra_Mayesh.pdf" target="_blank" rel="noopener">CV</a></li>
+    <li><a href="https://scholar.google.com/citations?user=2IRfuAcAAAAJ&amp;hl=en" target="_blank" rel="noopener">Scholar</a></li>
+    <li><a href="https://github.com/MayeshMohapatra" target="_blank" rel="noopener">GitHub</a></li>
+    <li><a href="https://www.linkedin.com/in/mayesh-mohapatra/" target="_blank" rel="noopener">LinkedIn</a></li>
+  </ul>
 
-        <h1 class="hero-name">Mayesh Mohapatra</h1>
+  <dl class="facts-strip">
+    <div><dt>Annals of Biomedical Engineering</dt><dd>Accepted paper on 3D cardiac shape from MRI</dd></div>
+    <div><dt>IEEE IGARSS 2025</dt><dd>Deep learning for cyclone detection on infrared imagery</dd></div>
+    <div><dt>3–4 h → &lt;10 ms</dt><dd>Cyclone model that replaced a numerical solver at ISRO</dd></div>
+    <div><dt>4.0 / 4.0</dt><dd>M.S. Computer Science, Texas A&amp;M</dd></div>
+  </dl>
+</section>
 
-        <p class="hero-role-line">
-          Working in
-          <span class="hero-role-text" id="role-text"></span><span class="cursor"></span>
-        </p>
+<!-- ───────── research ───────── -->
+<section id="research" class="block">
+  <div class="wrap">
+    <header class="block-head">
+      <h2>Research</h2>
+      <p>Five threads, each with a small figure. Click through the steps, or let them play.</p>
+    </header>
 
-        <p class="hero-bio">
-          Graduate Researcher at Texas A&M working on <strong>generative models for image synthesis</strong> and <strong>3D vision</strong>. Interested in diffusion transformers, flow matching, and controllable generation. Published at <strong>IEEE IGARSS 2025</strong> and <strong>ISRO-IISc</strong>. Previously shipped ML systems at IISc and Deloitte that cut inference latency by 10,000×.
-        </p>
-
-        <div class="hero-actions">
-          <a href="Mohapatra_Mayesh.pdf" target="_blank" class="btn btn-primary">
-            <i class="fas fa-download"></i> Download Resume
-          </a>
-          <a href="#projects" class="btn btn-ghost">
-            View Projects <i class="fas fa-arrow-down" style="font-size:0.75rem"></i>
-          </a>
-        </div>
-
-        <div class="hero-socials">
-          <a href="https://github.com/MayeshMohapatra" target="_blank" title="GitHub"><i class="fab fa-github"></i></a>
-          <a href="https://www.linkedin.com/in/mayesh-mohapatra/" target="_blank" title="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
-          <a href="mailto:mayesh@tamu.edu" title="Email"><i class="far fa-envelope"></i></a>
-          <a href="https://scholar.google.com/citations?user=2IRfuAcAAAAJ&hl=en" target="_blank" title="Google Scholar"><i class="fas fa-graduation-cap"></i></a>
-        </div>
+    <!-- 1. agentic -->
+    <article class="case" id="r-agents">
+      <div class="case-text">
+        <p class="eyebrow">01 · AI for biodiversity · Aug 2025 – now</p>
+        <h3>Agentic AI for biodiversity science</h3>
+        <p>I'm researching computer vision and agentic AI for biodiversity science: how visual representations of organisms, paired with LLM agents that can call tools and run analyses, can help scientists form hypotheses and check them against data.</p>
+        <ul class="did">
+          <li>Building agentic workflows in which tool-calling LLM agents propose, critique, rank and test scientific hypotheses, with every test run as code against real data.</li>
+          <li>Working with collaborators at Imageomics (Ohio State), MIT, Boston University and Virginia Tech.</li>
+        </ul>
+        <dl class="meta">
+          <div><dt>With</dt><dd>Prof. Cheng Zhang, Texas A&amp;M</dd></div>
+          <div><dt>Status</dt><dd>First-author paper under review; details once the review period ends</dd></div>
+        </dl>
       </div>
+      <figure class="fig" data-fig="agents">
+        <div class="fig-stage"><canvas aria-hidden="true"></canvas></div>
+        <div class="fig-steps" role="group" aria-label="Figure steps">
+          <button type="button" data-desc="Agents start from observations and the variables recorded alongside them.">Observe</button>
+          <button type="button" data-desc="A generator agent drafts several candidate hypotheses.">Propose</button>
+          <button type="button" data-desc="A critic agent looks for confounds and weak evidence; some hypotheses are dropped.">Critique</button>
+          <button type="button" data-desc="The survivors are ranked by plausibility and how testable they are.">Rank</button>
+          <button type="button" data-desc="The top hypothesis is tested with code against the data, and the result feeds the next round.">Test</button>
+        </div>
+        <p class="fig-desc" aria-live="polite"></p>
+        <figcaption><span>Fig. 1</span> The general propose–critique–rank–test loop. Illustration, not a result.</figcaption>
+      </figure>
+    </article>
 
-      <!-- Hero canvas visualization -->
-      <div class="hero-visual">
-        <canvas id="hero-canvas"></canvas>
+    <!-- 2. cardiac -->
+    <article class="case" id="r-cardiac">
+      <div class="case-text">
+        <p class="eyebrow">02 · Biomedical 3D vision · Jul 2026 – now</p>
+        <h3>3D cardiac shape from routine MRI</h3>
+        <p>A clinical cardiac MRI gives a handful of 2D slices with large gaps between them, not a 3D heart. NeuralMRI fits a continuous implicit surface to those sparse contours, which gives full 3D geometry from scans that hospitals already take.</p>
+        <ul class="did">
+          <li>Developed NeuralMRI, a three-stage pipeline that recovers 3D cardiac geometry from sparse 2D MRI slices with implicit shape representations (signed distance functions, occupancy networks) under full, partial and self-supervision, across ~500 scans.</li>
+          <li>Automated segmentation of the cardiac cavities (ventricles, atria), cutting clinicians' manual annotation time by 30% across 150+ scans.</li>
+          <li>Co-first author on a study of AI-enabled 4D ultrasound for early detection of cardiac dysfunction, built on deep deformable registration (in submission).</li>
+        </ul>
+        <dl class="meta">
+          <div><dt>With</dt><dd>Prof. Reza Avazmohammadi, Biomedical Engineering, Texas A&amp;M</dd></div>
+          <div><dt>Status</dt><dd>Accepted, <i>Annals of Biomedical Engineering</i></dd></div>
+          <div><dt>Code</dt><dd><a href="https://github.com/MayeshMohapatra/NeuralMRI" target="_blank" rel="noopener">github.com/MayeshMohapatra/NeuralMRI</a></dd></div>
+        </dl>
       </div>
+      <figure class="fig" data-fig="heart">
+        <div class="fig-stage"><canvas aria-hidden="true"></canvas></div>
+        <div class="fig-steps" role="group" aria-label="Figure steps">
+          <button type="button" data-desc="Short-axis MRI gives a few 2D contours of the ventricle, with large gaps between slices.">Sparse slices</button>
+          <button type="button" data-desc="A neural signed-distance field is fit to the contours and fills in the space between slices.">Implicit field</button>
+          <button type="button" data-desc="Its zero level set is a smooth, continuous 3D surface that can be measured and simulated.">3D surface</button>
+        </div>
+        <p class="fig-desc" aria-live="polite"></p>
+        <figcaption><span>Fig. 2</span> From sparse contours to a continuous surface. Schematic of a left ventricle.</figcaption>
+      </figure>
+    </article>
 
-    </div>
+    <!-- 3. generative -->
+    <article class="case" id="r-diffusion">
+      <div class="case-text">
+        <p class="eyebrow">03 · Generative modeling · Feb 2026 – now</p>
+        <h3>Controllable diffusion for fine-grained images</h3>
+        <p>Classifier-free guidance pushes a sample toward its class with a single knob. That is coarse when classes are fine-grained, like two warblers that differ in a wing bar. I work on guidance and conditioning that follow how classes and traits are actually organized.</p>
+        <ul class="did">
+          <li>Co-developing Hierarchically Decomposed Guidance (HDG), which splits classifier-free guidance into hierarchical components for fine-grained conditional generation; built the evaluation suite and bootstrap-CI ablations against standard CFG.</li>
+          <li>Leading side-information-conditioned diffusion for ecological imagery: conditioning on environmental, remote-sensing and biological covariates so generated bird and plant specimens reflect trait-level morphology.</li>
+          <li>Curated a 2.06M-image, 500-species dataset from a 10M-image iNaturalist and eBird pool with Grounding DINO and SAM, joining 41 environmental and biological metadata fields per image.</li>
+        </ul>
+        <dl class="meta">
+          <div><dt>With</dt><dd>Prof. Cheng Zhang, Texas A&amp;M</dd></div>
+          <div><dt>Status</dt><dd>HDG manuscript in progress</dd></div>
+        </dl>
+      </div>
+      <figure class="fig" data-fig="diffusion">
+        <div class="fig-stage"><canvas aria-hidden="true"></canvas></div>
+        <div class="fig-steps" role="group" aria-label="Figure steps">
+          <button type="button" data-desc="Sampling starts from pure Gaussian noise.">t = 1000</button>
+          <button type="button" data-desc="Each denoising step removes a little noise; coarse layout shows up first.">t = 600</button>
+          <button type="button" data-desc="The overall shape is settled; fine detail is still noisy.">t = 250</button>
+          <button type="button" data-desc="A clean sample. Guidance decides which sample you land on.">t = 0</button>
+        </div>
+        <p class="fig-desc" aria-live="polite"></p>
+        <figcaption><span>Fig. 3</span> Reverse diffusion on a 28 × 28 grid, x<sub>t</sub> = √ᾱ<sub>t</sub> x<sub>0</sub> + √(1 − ᾱ<sub>t</sub>) ε. Illustration.</figcaption>
+      </figure>
+    </article>
+
+    <!-- 4. 3D humans -->
+    <article class="case" id="r-humans">
+      <div class="case-text">
+        <p class="eyebrow">04 · 3D vision · Aug 2025 – now</p>
+        <h3>Animatable 3D humans from one camera</h3>
+        <p>Avatars reconstructed from a single video look right in the poses they were trained on and fall apart in new ones. Pose4DGS adds two training-only modules to 4D Gaussian Splatting so avatars hold up in unseen poses, with no extra cost at render time.</p>
+        <ul class="did">
+          <li>Improved unseen-pose generalization of monocular 4D Gaussian Splatting avatars with SMPL pose-space augmentation and DINOv2 (ViT-B/14) feature supervision.</li>
+          <li>Led a three-person team; on a three-tier novel-pose protocol (ZJU-MoCap, PeopleSnapshot), gains grew with difficulty to +0.8 dB PSNR, 8% lower LPIPS and +0.018 SSIM.</li>
+          <li>Built a monocular 3D athlete-reconstruction pipeline from single-view RGB video (Human3R, VGGT, DeepLabv3), cutting end-to-end latency 40% with mixed-precision CUDA and INT8 quantization.</li>
+          <li>Extracted biomechanical metrics (jump height, center-of-mass velocity, take-off angle) across 3+ disciplines by fusing 3D pose with physics-based motion analysis.</li>
+        </ul>
+        <dl class="meta">
+          <div><dt>Pose4DGS</dt><dd>Jan – May 2026, team project</dd></div>
+          <div><dt>Athletes</dt><dd>Ongoing, with Prof. Cheng Zhang</dd></div>
+        </dl>
+      </div>
+      <figure class="fig" data-fig="splat">
+        <div class="fig-stage"><canvas aria-hidden="true"></canvas></div>
+        <div class="fig-steps" role="group" aria-label="Figure steps">
+          <button type="button" data-desc="An SMPL body model gives a posed skeleton.">Skeleton</button>
+          <button type="button" data-desc="Gaussians are attached to the body and initialised as small, uniform blobs.">Gaussians</button>
+          <button type="button" data-desc="Training fits each Gaussian's shape, opacity and colour to the video.">Fitted avatar</button>
+          <button type="button" data-desc="Driving the skeleton into a pose it never saw moves the Gaussians with it. This is where Pose4DGS helps.">Unseen pose</button>
+        </div>
+        <p class="fig-desc" aria-live="polite"></p>
+        <figcaption><span>Fig. 4</span> A pose-driven Gaussian avatar, flattened to 2D. Illustration.</figcaption>
+      </figure>
+    </article>
+
+    <!-- 5. cyclones -->
+    <article class="case" id="r-cyclone">
+      <div class="case-text">
+        <p class="eyebrow">05 · Remote sensing · May 2023 – May 2025</p>
+        <h3>Cyclone detection on satellite infrared</h3>
+        <p>At IISc and ISRO I replaced a 3–4 hour numerical solver with a two-stage model that finds a cyclone's center and estimates its intensity from INSAT-3D infrared imagery in under 10 ms. It is now used for near-real-time cyclone monitoring.</p>
+        <ul class="did">
+          <li>Benchmarked YOLOv8, SSD, Faster R-CNN and RetinaNet on ~14,000 annotated IR frames (2013–2023) across 5 seeds; YOLOv8 reached 0.989 precision and a lat/long MSE of 0.314° / 0.366°.</li>
+          <li>Applied self-supervised pretraining on unlabeled observations to reduce the need for annotation.</li>
+          <li>Built a GDAL/Rasterio pipeline over 100 GB/day of HDF5 multispectral imagery that produced the annotated frames and raised training throughput 30%; tracked 200+ experiments with W&amp;B and Docker.</li>
+        </ul>
+        <dl class="meta">
+          <div><dt>Published</dt><dd>IEEE IGARSS 2025 · ISRO-IISc Space Science Symposium 2024</dd></div>
+          <div><dt>Project</dt><dd><a href="https://www.vistalabiisc.com/research/cyc" target="_blank" rel="noopener">VISTA Lab, IISc</a></dd></div>
+        </dl>
+      </div>
+      <figure class="fig" data-fig="cyclone">
+        <div class="fig-stage"><canvas aria-hidden="true"></canvas></div>
+        <div class="fig-steps" role="group" aria-label="Figure steps">
+          <button type="button" data-desc="Infrared imagery: cold, high cloud tops show up bright.">IR frame</button>
+          <button type="button" data-desc="Stage one locates the storm center as latitude and longitude.">Locate</button>
+          <button type="button" data-desc="Stage two estimates intensity from a crop around that center.">Intensity</button>
+        </div>
+        <p class="fig-desc" aria-live="polite"></p>
+        <figcaption><span>Fig. 5</span> The two-stage detector. Synthetic storm; coordinates and class are made up.</figcaption>
+      </figure>
+    </article>
   </div>
 </section>
 
-<!-- ─── EXPERIENCE ─── -->
-<section id="experience" style="background: var(--bg-alt); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border);">
-  <div class="wrapper">
-    <div class="section-header">
+<!-- ───────── experience ───────── -->
+<section id="experience" class="block">
+  <div class="wrap">
+    <header class="block-head">
       <h2>Experience</h2>
-      <div class="section-line"></div>
-    </div>
+      <p>Open a role for details.</p>
+    </header>
 
-    <div class="timeline">
+    <div class="roles">
+      <details class="role">
+        <summary>
+          <span class="role-title">Graduate Researcher, Agentic AI, Computer Vision and Generative Modeling</span>
+          <span class="role-org">Texas A&amp;M University · Prof. Cheng Zhang</span>
+          <span class="role-when">Aug 2025 – now</span>
+        </summary>
+        <ul>
+          <li>Researching computer vision and agentic AI for biodiversity science with Imageomics (Ohio State), MIT, Boston University and Virginia Tech.</li>
+          <li>Leading side-information-conditioned diffusion for ecological imagery; building trait-fidelity evaluation with fine-grained classifiers on CUB and expert assessment.</li>
+          <li>Co-developing Hierarchically Decomposed Guidance (HDG) for fine-grained conditional generation.</li>
+          <li>Built a monocular 3D athlete-reconstruction pipeline (Human3R, VGGT, DeepLabv3) and cut its latency 40% with mixed precision and INT8.</li>
+        </ul>
+      </details>
 
-      <div class="timeline-item">
-        <div class="timeline-dot"></div>
-        <div class="exp-card">
-          <div class="exp-header">
-            <div>
-              <div class="exp-title">Graduate Researcher — 3D Perception</div>
-              <div class="exp-org">Texas A&M University &nbsp;·&nbsp; Advisor: Prof. Cheng Zhang &nbsp;·&nbsp; College Station, TX</div>
-            </div>
-            <span class="exp-date">Aug 2025 – Present</span>
-          </div>
-          <ul class="exp-bullets">
-            <li>Built an end-to-end monocular 3D scene reconstruction pipeline for dynamic athlete reconstruction from single-view RGB video, integrating <strong>Human3R</strong> and <strong>VGGT</strong> for pose estimation with DeepLabv3 segmentation into a unified PyTorch tracking framework; validated on internal multi-athlete benchmarks.</li>
-            <li>Cut end-to-end inference latency by <strong>40%</strong> for real-time biomechanical feedback during live training sessions, using mixed-precision CUDA kernels and INT8 quantization across the full perception stack.</li>
-            <li>Built an analytics module that extracts biomechanical metrics (jump height, center-of-mass velocity, take-off angle) across 3+ athletic disciplines by fusing 3D pose outputs with physics-based motion analysis.</li>
-            <li>Delivered production perception APIs consumed by biomechanics researchers and coaching staff, with standardized data contracts linking 3D reconstruction outputs to a downstream decision-support system.</li>
-          </ul>
-        </div>
-      </div>
+      <details class="role">
+        <summary>
+          <span class="role-title">Graduate Researcher, Biomedical 3D Vision</span>
+          <span class="role-org">Texas A&amp;M University, Biomedical Engineering · Prof. Reza Avazmohammadi</span>
+          <span class="role-when">Jul 2026 – now</span>
+        </summary>
+        <ul>
+          <li>Developed NeuralMRI (accepted, <i>Annals of Biomedical Engineering</i>), recovering 3D cardiac geometry from sparse 2D MRI slices with implicit shape representations.</li>
+          <li>Automated cardiac-cavity segmentation, cutting manual annotation time 30% across 150+ scans.</li>
+          <li>Co-first author on an AI-enabled 4D-ultrasound cardiac study (in submission).</li>
+        </ul>
+      </details>
 
-      <div class="timeline-item">
-        <div class="timeline-dot"></div>
-        <div class="exp-card">
-          <div class="exp-header">
-            <div>
-              <div class="exp-title">Project Associate — Multi-Modal Perception &amp; Satellite Image Analysis</div>
-              <div class="exp-org">Indian Institute of Science (IISc) &amp; ISRO Space Applications Centre &nbsp;·&nbsp; Bengaluru, India</div>
-            </div>
-            <span class="exp-date">May 2023 – May 2025</span>
-          </div>
-          <ul class="exp-bullets">
-            <li>Boosted model training throughput by <strong>30%</strong> on 100+ GB/day of HDF5 multispectral satellite imagery by building an automated Python ingestion pipeline that generated roughly 14,000 annotated frames via GDAL and Rasterio.</li>
-            <li>Designed a two-stage cyclone detector (Center-Locator and Intensity-Estimator) in PyTorch with self-supervised pre-training on unlabeled satellite data, validated across 5+ spectral sensor bands using mAP and RMSE.</li>
-            <li>Reduced inference latency from 3–4 hours to under 1 second (<strong>10,000× speedup</strong>) for near-real-time cyclone monitoring, applying model pruning, INT8 quantization, and parallelized preprocessing.</li>
-            <li>Scaled training to 200+ tracked experiments with reproducible deployments using Weights &amp; Biases, Docker, and distributed Spark/Dask data workflows.</li>
-            <li>Published at <strong>IEEE IGARSS 2025</strong> (Brisbane) on deep-learning models for cyclone detection on infrared satellite imagery.</li>
-          </ul>
-        </div>
-      </div>
+      <details class="role">
+        <summary>
+          <span class="role-title">ML Engineer, Multi-Modal Perception and Satellite Image Analysis</span>
+          <span class="role-org">Indian Institute of Science (IISc) &amp; ISRO · Bengaluru</span>
+          <span class="role-when">May 2023 – May 2025</span>
+        </summary>
+        <ul>
+          <li>Built a two-stage cyclone system on INSAT-3D imagery (localization, intensity), replacing a 3–4 hour solver with a model answering in under 10 ms; published at IEEE IGARSS 2025.</li>
+          <li>Benchmarked four detectors on ~14,000 annotated IR frames; YOLOv8 reached 0.989 precision.</li>
+          <li>Built a GDAL/Rasterio pipeline over 100 GB/day of HDF5 imagery, raising training throughput 30%.</li>
+          <li>Applied self-supervised pretraining to cut annotation dependence (ISRO-IISc Symposium 2024).</li>
+        </ul>
+      </details>
 
-      <div class="timeline-item">
-        <div class="timeline-dot"></div>
-        <div class="exp-card">
-          <div class="exp-header">
-            <div>
-              <div class="exp-title">Research Intern (Remote) — Generative Models &amp; Anomaly Detection</div>
-              <div class="exp-org">Georgia Institute of Technology &nbsp;·&nbsp; Atlanta, GA</div>
-            </div>
-            <span class="exp-date">Jan 2023 – May 2023</span>
-          </div>
-          <ul class="exp-bullets">
-            <li>Improved out-of-distribution robustness by <strong>15%</strong> on insider-threat detection by synthesizing rare-class training data with GANs in PyTorch.</li>
-            <li>Achieved 95% classification accuracy and lifted rare-event recall by <strong>12%</strong>, training autoencoder-based anomaly detectors combined with a Random Forest and Logistic Regression ensemble.</li>
-            <li>Cut data preprocessing time by 25% across 5+ dataset splits by vectorizing cleaning workflows in Pandas and NumPy.</li>
-          </ul>
-        </div>
-      </div>
+      <details class="role">
+        <summary>
+          <span class="role-title">Research Intern, Generative Models and Anomaly Detection</span>
+          <span class="role-org">Georgia Institute of Technology · Remote</span>
+          <span class="role-when">Jan – May 2023</span>
+        </summary>
+        <ul>
+          <li>Synthesized rare-class insider-threat data with GANs in PyTorch, improving out-of-distribution robustness 15%; an autoencoder plus ensemble detector reached 95% accuracy and lifted rare-event recall 12%. Published in <i>J. Software Engineering and Applications</i>.</li>
+        </ul>
+      </details>
 
-      <div class="timeline-item">
-        <div class="timeline-dot"></div>
-        <div class="exp-card">
-          <div class="exp-header">
-            <div>
-              <div class="exp-title">Data Science Intern — ML Pipelines &amp; Analytics</div>
-              <div class="exp-org">Deloitte Haskins &amp; Sells LLP &nbsp;·&nbsp; Bengaluru, India</div>
-            </div>
-            <span class="exp-date">Jun 2022 – Mar 2023</span>
-          </div>
-          <ul class="exp-bullets">
-            <li>Saved 15 engineering hours/week and cut audit review time by <strong>40%</strong> by refactoring Spark ETL pipelines and overhauling journal-entry testing logic across distributed data clusters.</li>
-            <li>Deployed analytics dashboards adopted by 4+ audit teams (85% deployment rate) by building Power BI exception-analysis tools and automating reporting workflows.</li>
-          </ul>
-        </div>
-      </div>
-
+      <details class="role">
+        <summary>
+          <span class="role-title">Data Science Intern, ML Pipelines and Analytics</span>
+          <span class="role-org">Deloitte Haskins &amp; Sells LLP · Bengaluru</span>
+          <span class="role-when">Jun 2022 – Mar 2023</span>
+        </summary>
+        <ul>
+          <li>Saved 15 engineering hours a week and cut audit review time 40% by refactoring Spark ETL pipelines and journal-entry testing logic.</li>
+          <li>Deployed Power BI exception-analysis dashboards adopted by 4+ audit teams.</li>
+        </ul>
+      </details>
     </div>
   </div>
 </section>
 
-<!-- ─── EDUCATION ─── -->
-<section id="education">
-  <div class="wrapper">
-    <div class="section-header">
-      <h2>Education</h2>
-      <div class="section-line"></div>
-    </div>
-    <div class="edu-cards">
-
-      <div class="edu-card">
-        <div class="edu-school">Texas A&M University</div>
-        <div class="edu-degree">M.S. Computer Science &nbsp;·&nbsp; College Station, TX</div>
-        <div class="edu-meta">
-          <span class="edu-tag accent">GPA: 3.67 / 4.0</span>
-          <span class="edu-tag">Aug 2025 – May 2027</span>
-        </div>
-        <div class="edu-courses">
-          <span class="course-pill">Deep Learning</span>
-          <span class="course-pill">CV &amp; Robotic Perception</span>
-          <span class="course-pill">ML for 3D Vision &amp; Graphics</span>
-          <span class="course-pill">Deep Reinforcement Learning</span>
-          <span class="course-pill">Generative AI for CV</span>
-          <span class="course-pill">Advanced CV</span>
-        </div>
-      </div>
-
-      <div class="edu-card">
-        <div class="edu-school">Bennett University</div>
-        <div class="edu-degree">B.Tech (Honors), Computer Science Engineering &nbsp;·&nbsp; Greater Noida, India</div>
-        <div class="edu-meta">
-          <span class="edu-tag">GPA: 3.54 / 4.0</span>
-          <span class="edu-tag">May 2023</span>
-        </div>
-        <div class="edu-courses">
-          <span class="course-pill">Machine Learning</span>
-          <span class="course-pill">Data Structures &amp; Algorithms</span>
-          <span class="course-pill">Linear Algebra</span>
-          <span class="course-pill">Probability &amp; Statistics</span>
-          <span class="course-pill">Database Systems</span>
-        </div>
-      </div>
-
-    </div>
-  </div>
-</section>
-
-<!-- ─── PROJECTS ─── -->
-<section id="projects" style="background: var(--bg-alt); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border);">
-  <div class="wrapper">
-    <div class="section-header">
+<!-- ───────── projects ───────── -->
+<section id="projects" class="block">
+  <div class="wrap">
+    <header class="block-head">
       <h2>Projects</h2>
-      <div class="section-line"></div>
-    </div>
+      <p>Smaller builds, mostly to understand something properly.</p>
+    </header>
 
-    <div class="projects-grid">
+    <div class="projects">
+      <article class="project">
+        <p class="project-when">2026</p>
+        <h3>Research assistant agent</h3>
+        <p>A multi-tool agent for reading research: native function calling with explicit state, retrieval over a paper index, arXiv search, and a Python tool to reproduce reported numbers. Hybrid BM25 + dense retrieval beat dense-only by 22% in answer accuracy on a 40-query benchmark, and the agent picked the right tool 87% of the time on held-out multi-step queries.</p>
+        <p class="stack">Python · LLM function calling · RAG · LangGraph</p>
+      </article>
 
-      <!-- HDG — from resume, missing from website -->
-      <div class="project-card">
-        <div class="project-top">
-          <span class="project-date">Feb 2026 – Present</span>
-          <div class="project-links"></div>
-        </div>
-        <span class="project-status status-wip">Manuscript in Progress</span>
-        <div class="project-title">Hierarchically Decomposed Diffusion Guidance (HDG)</div>
-        <ul class="project-bullets">
-          <li>Co-developed <strong>HDG</strong>, a method decomposing classifier-free guidance into hierarchical components for fine-grained conditional diffusion generation, improving stability, sample quality, and controllability over standard CFG.</li>
-          <li>Built data pipelines aligning fine-grained class hierarchies with diffusion conditioning signals across multiple semantic taxonomies.</li>
-          <li>Implemented full evaluation suite measuring generation quality, controllability, and fine-grained alignment with ablation studies isolating each decomposition component vs standard CFG baselines.</li>
-        </ul>
-        <div class="tech-tags">
-          <span class="tech-tag primary">Diffusion Models</span>
-          <span class="tech-tag">CFG</span>
-          <span class="tech-tag">PyTorch</span>
-          <span class="tech-tag">Flow Matching</span>
-        </div>
-      </div>
+      <article class="project">
+        <p class="project-when">2026</p>
+        <h3>Diffusion model from scratch</h3>
+        <p>DDPM forward and reverse processes plus classifier-free guidance, written from first principles with no Diffusers or pretrained parts, on MNIST and CIFAR-10. A sweep over guidance scale traced the fidelity–diversity trade-off; the best scale improved FID 18% over the unguided model.</p>
+        <p class="stack">PyTorch · DDPM · CFG</p>
+      </article>
 
-      <!-- Pose4DGS -->
-      <div class="project-card">
-        <div class="project-top">
-          <span class="project-date">Jan – May 2026</span>
-          <div class="project-links"></div>
-        </div>
-        <span class="project-status status-done">Completed</span>
-        <div class="project-title">Pose4DGS: Pose-Conditioned 4D Gaussian Splatting</div>
-        <ul class="project-bullets">
-          <li>Improved unseen-pose generalization on monocular 4D Gaussian Splatting human avatars with two zero-overhead training modules: <strong>SMPL-based Pose-Space Augmentation</strong> and DINOv2 (ViT-B/14) feature supervision.</li>
-          <li>Designed a 3-tier novel-pose evaluation protocol (easy / moderate / extreme) on ZJU-MoCap and PeopleSnapshot; ran full 2×2 ablation grid; compressed DINOv2 embeddings 768→64 via PCA.</li>
-          <li>Led a 3-person team across rendering, deformation, and evaluation modules; tracked all ablations in W&amp;B; delivered a reproducible 6–8 page technical report.</li>
-        </ul>
-        <div class="tech-tags">
-          <span class="tech-tag primary">4D Gaussian Splatting</span>
-          <span class="tech-tag">DINOv2</span>
-          <span class="tech-tag">SMPL</span>
-          <span class="tech-tag">CUDA</span>
-          <span class="tech-tag">W&amp;B</span>
-        </div>
-      </div>
+      <article class="project">
+        <p class="project-when">2026</p>
+        <h3>Model-serving API</h3>
+        <p>A containerized PyTorch inference service behind FastAPI with Redis caching and async batching. Load-tested with Locust at 120 req/s sustained and 35% lower p95 latency than the uncached baseline, with latency, cache hit rate and errors on a Grafana dashboard.</p>
+        <p class="stack">FastAPI · Redis · Docker · Prometheus</p>
+      </article>
 
-      <!-- 3D Human Reconstruction -->
-      <div class="project-card">
-        <div class="project-top">
-          <span class="project-date">Aug 2025 – Present</span>
-          <div class="project-links"></div>
-        </div>
-        <span class="project-status status-active">Active Research</span>
-        <div class="project-title">Monocular 3D Human Reconstruction</div>
-        <ul class="project-bullets">
-          <li>Building a neural rendering pipeline converting single-view RGB video into pose-driven 3D human meshes using neural implicit representations and SMPL priors, targeting sub-centimeter surface accuracy.</li>
-          <li>Benchmarked reconstruction quality against SOTA baselines on <strong>PSNR, SSIM, and LPIPS</strong> on ZJU-MoCap and Human3.6M by iterating on deformation-network architectures and loss functions.</li>
-        </ul>
-        <div class="tech-tags">
-          <span class="tech-tag primary">NeRF</span>
-          <span class="tech-tag">Gaussian Splatting</span>
-          <span class="tech-tag">SMPL</span>
-          <span class="tech-tag">COLMAP</span>
-          <span class="tech-tag">PyTorch</span>
-        </div>
-      </div>
+      <article class="project">
+        <p class="project-when">2025 · <a href="https://github.com/MayeshMohapatra/Recurrent-Attention-Model-for-Image-Classification" target="_blank" rel="noopener">code</a></p>
+        <h3>Recurrent attention model</h3>
+        <p>A reproduction of RAM: instead of seeing the whole image, the model takes six small glimpses (~49% of pixels) chosen by a policy trained with REINFORCE and a learned value baseline. It reaches 96.64% on MNIST, on par with full-image CNNs.</p>
+        <p class="stack">PyTorch · REINFORCE</p>
+      </article>
 
-      <!-- CycloAI -->
-      <div class="project-card">
-        <div class="project-top">
-          <span class="project-date">May 2023 – May 2025</span>
-          <div class="project-links">
-            <a href="https://www.vistalabiisc.com/research/cyc" target="_blank" class="project-link" title="Project Page"><i class="fas fa-external-link-alt"></i></a>
-          </div>
-        </div>
-        <span class="project-status status-done">IEEE IGARSS 2025</span>
-        <div class="project-title">CycloAI: Multi-Modal Cyclone Detection</div>
-        <ul class="project-bullets">
-          <li>Co-built end-to-end perception pipeline processing 100+ GB/day satellite streams with a two-stage detector (Center-Locator + Intensity-Estimator) with self-supervised pre-training; reduced inference from 3–4 hrs to <strong>&lt;1 sec</strong>.</li>
-          <li>Lifted minority-class recall by 12% across 5+ spectral bands using focal loss and SMOTE; tracked 200+ runs in W&amp;B inside Docker-containerized environments.</li>
-        </ul>
-        <div class="tech-tags">
-          <span class="tech-tag primary">PyTorch</span>
-          <span class="tech-tag">GDAL</span>
-          <span class="tech-tag">Spark/Dask</span>
-          <span class="tech-tag">Docker</span>
-          <span class="tech-tag">CUDA</span>
-        </div>
-      </div>
-
-      <!-- RAM -->
-      <div class="project-card">
-        <div class="project-top">
-          <span class="project-date">Aug – Dec 2025</span>
-          <div class="project-links">
-            <a href="https://github.com/MayeshMohapatra/Recurrent-Attention-Model-for-Image-Classification" target="_blank" class="project-link" title="GitHub"><i class="fab fa-github"></i></a>
-          </div>
-        </div>
-        <span class="project-status status-done">Completed</span>
-        <div class="project-title">Recurrent Attention Model (RAM)</div>
-        <ul class="project-bullets">
-          <li>Achieved <strong>96.64% MNIST accuracy</strong> using only 6 glimpses (~49% of pixels) by reproducing RAM in PyTorch with REINFORCE policy gradients; matching full-image CNN baselines at a fraction of the compute.</li>
-          <li>Stabilized policy-gradient training with a learned value baseline; ablated glimpse count, patch resolution, and reward shaping; released a reproducible open-source codebase.</li>
-        </ul>
-        <div class="tech-tags">
-          <span class="tech-tag primary">REINFORCE</span>
-          <span class="tech-tag">PyTorch</span>
-          <span class="tech-tag">Attention</span>
-          <span class="tech-tag">NumPy</span>
-        </div>
-      </div>
-
-      <!-- CNN from scratch -->
-      <div class="project-card">
-        <div class="project-top">
-          <span class="project-date">Aug – Dec 2022</span>
-          <div class="project-links">
-            <a href="https://github.com/MayeshMohapatra/CNNs-from-scratch" target="_blank" class="project-link" title="GitHub"><i class="fab fa-github"></i></a>
-          </div>
-        </div>
-        <span class="project-status status-done">Completed</span>
-        <div class="project-title">CNN Architectures from Scratch</div>
-        <ul class="project-bullets">
-          <li>Implemented <strong>ResNet and VGG</strong> variants from first principles in PyTorch without pre-trained weights; assessed convergence on CIFAR-10 and ImageNet subsets with gradient-flow analysis.</li>
-          <li>Diagnosed vanishing gradient issues in deep VGG, demonstrating ~<strong>2× faster convergence</strong> with skip connections in ResNet counterparts.</li>
-        </ul>
-        <div class="tech-tags">
-          <span class="tech-tag primary">ResNet</span>
-          <span class="tech-tag">VGG</span>
-          <span class="tech-tag">PyTorch</span>
-          <span class="tech-tag">NumPy</span>
-        </div>
-      </div>
-
+      <article class="project">
+        <p class="project-when">2025</p>
+        <h3>Document question answering with RAG</h3>
+        <p>A retrieval-augmented QA tool over documents with custom NLP models, using LlamaIndex for indexing and LangChain to orchestrate retrieval and generation.</p>
+        <p class="stack">Python · LangChain · LlamaIndex</p>
+      </article>
     </div>
   </div>
 </section>
 
-<!-- ─── PUBLICATIONS ─── -->
-<section id="publications">
-  <div class="wrapper">
-    <div class="section-header">
+<!-- ───────── publications ───────── -->
+<section id="publications" class="block">
+  <div class="wrap">
+    <header class="block-head">
       <h2>Publications</h2>
-      <div class="section-line"></div>
-    </div>
-    <div class="pub-list">
+      <p>* equal contribution</p>
+    </header>
 
-      <a href="https://www.2025.ieeeigarss.org/view_paper.php?PaperNum=6077&SessionID=1068" target="_blank" class="pub-card">
-        <div class="pub-num">01</div>
-        <div class="pub-content">
-          <div class="pub-title">Comparative Analysis of Deep Learning Models for Cyclone Detection and Localisation on Infrared Satellite Images</div>
-          <div class="pub-meta">
-            <span class="pub-venue">IEEE IGARSS 2025, Brisbane, Australia</span>
-            <span class="pub-badge">IEEE</span>
-          </div>
-        </div>
-        <div class="pub-arrow"><i class="fas fa-arrow-right"></i></div>
-      </a>
-
-      <a href="https://arxiv.org/abs/2410.08218" target="_blank" class="pub-card">
-        <div class="pub-num">02</div>
-        <div class="pub-content">
-          <div class="pub-title">A Self-Supervised Visual Analytical Approach for Automatic Detection of Cyclonic Events in Satellite Observations</div>
-          <div class="pub-meta">
-            <span class="pub-venue">40th Annual Symposium on Space Science and Technology, ISRO-IISc, 2024</span>
-            <span class="pub-badge">arXiv</span>
-          </div>
-        </div>
-        <div class="pub-arrow"><i class="fas fa-arrow-right"></i></div>
-      </a>
-
-      <a href="https://www.scirp.org/journal/paperinformation?paperid=129379" target="_blank" class="pub-card">
-        <div class="pub-num">03</div>
-        <div class="pub-content">
-          <div class="pub-title">GAN-Based Approach for Synthetically Generating Insider Threat Scenarios</div>
-          <div class="pub-meta">
-            <span class="pub-venue">Journal of Software Engineering and Applications, 16(11):586–604, 2023</span>
-            <span class="pub-badge">Journal</span>
-          </div>
-        </div>
-        <div class="pub-arrow"><i class="fas fa-arrow-right"></i></div>
-      </a>
-
-    </div>
+    <ol class="pubs">
+      <li>
+        <p class="pub-venue">Annals of Biomedical Engineering <span class="tag">Accepted</span></p>
+        <p class="pub-title">AI-Enabled Cardiac Shape Reconstruction from Routine Magnetic Resonance Imaging</p>
+        <p class="pub-authors">T. Mukherjee, N. Gautam, <b>M. Mohapatra</b>, et al.</p>
+      </li>
+      <li>
+        <p class="pub-venue">IEEE IGARSS 2025 · Brisbane</p>
+        <p class="pub-title"><a href="https://www.2025.ieeeigarss.org/view_paper.php?PaperNum=6077&amp;SessionID=1068" target="_blank" rel="noopener">Comparative Analysis of Deep Learning Models for Cyclone Detection and Localisation on Infrared Satellite Images</a></p>
+        <p class="pub-authors">A. Agrawal*, <b>M. Mohapatra</b>*, et al.</p>
+      </li>
+      <li>
+        <p class="pub-venue">ISRO-IISc Space Science Symposium 2024</p>
+        <p class="pub-title"><a href="https://arxiv.org/abs/2410.08218" target="_blank" rel="noopener">A Self-Supervised Visual Analytical Approach for Automatic Detection of Cyclonic Events in Satellite Observations</a></p>
+        <p class="pub-authors">A. Agrawal, <b>M. Mohapatra</b>, et al.</p>
+      </li>
+      <li>
+        <p class="pub-venue">Journal of Software Engineering and Applications, 2023</p>
+        <p class="pub-title"><a href="https://www.scirp.org/journal/paperinformation?paperid=129379" target="_blank" rel="noopener">GAN-Based Approach for Synthetically Generating Insider Threat Scenarios</a></p>
+        <p class="pub-authors"><b>M. Mohapatra</b>, A. Phukan, V. Madisetti</p>
+      </li>
+    </ol>
+    <p class="pubs-note">Also in review: a first-author paper on computer vision for biodiversity science, and a co-first-author study on AI-enabled 4D cardiac ultrasound.</p>
   </div>
 </section>
 
-<!-- ─── SKILLS ─── -->
-<section id="skills" style="background: var(--bg-alt); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border);">
-  <div class="wrapper">
-    <div class="section-header">
-      <h2>Skills</h2>
-      <div class="section-line"></div>
-    </div>
-    <div class="skills-grid">
-
-      <div class="skill-group">
-        <h3>Programming</h3>
-        <div class="skill-tags">
-          <span class="skill-tag highlight">Python</span>
-          <span class="skill-tag highlight">CUDA</span>
-          <span class="skill-tag">C++</span>
-          <span class="skill-tag">SQL</span>
-          <span class="skill-tag">R</span>
+<!-- ───────── background ───────── -->
+<section id="background" class="block">
+  <div class="wrap">
+    <header class="block-head">
+      <h2>Background</h2>
+    </header>
+    <div class="bg-grid">
+      <div>
+        <h3 class="small-head">Education</h3>
+        <div class="edu">
+          <p class="edu-line"><b>M.S. Computer Science</b>, Texas A&amp;M University <span class="edu-meta">2025 – 2027 · GPA 4.0</span></p>
+          <p class="edu-note">Deep Learning, Computer Vision and Robotic Perception, ML for 3D Vision and Graphics, Generative AI for CV, Deep Reinforcement Learning, Advanced CV</p>
+        </div>
+        <div class="edu">
+          <p class="edu-line"><b>B.Tech. (Honors) Computer Science</b>, Honors in AI, Bennett University <span class="edu-meta">2023 · GPA 3.8</span></p>
         </div>
       </div>
-
-      <div class="skill-group">
-        <h3>ML Frameworks</h3>
-        <div class="skill-tags">
-          <span class="skill-tag highlight">PyTorch</span>
-          <span class="skill-tag">HuggingFace Diffusers / Transformers</span>
-          <span class="skill-tag">Scikit-Learn</span>
-          <span class="skill-tag">NumPy / Pandas</span>
-          <span class="skill-tag">Weights &amp; Biases</span>
-        </div>
-      </div>
-
-      <div class="skill-group">
-        <h3>Generative Models</h3>
-        <div class="skill-tags">
-          <span class="skill-tag highlight">Diffusion Transformers (DiT, FLUX.1, SD3)</span>
-          <span class="skill-tag">Flow Matching / Rectified Flow</span>
-          <span class="skill-tag">DDPM / DDIM</span>
-          <span class="skill-tag">Classifier-Free Guidance</span>
-          <span class="skill-tag">VAE</span>
-          <span class="skill-tag">Score-Based Models</span>
-        </div>
-      </div>
-
-      <div class="skill-group">
-        <h3>Computer Vision</h3>
-        <div class="skill-tags">
-          <span class="skill-tag highlight">3D Scene Reconstruction</span>
-          <span class="skill-tag highlight">Gaussian Splatting</span>
-          <span class="skill-tag">NeRF</span>
-          <span class="skill-tag">Multi-View Geometry</span>
-          <span class="skill-tag">Human Pose Estimation</span>
-          <span class="skill-tag">SMPL / SMPLx</span>
-          <span class="skill-tag">Semantic Segmentation</span>
-          <span class="skill-tag">Point Cloud Processing</span>
-        </div>
-      </div>
-
-      <div class="skill-group">
-        <h3>Vision Backbones</h3>
-        <div class="skill-tags">
-          <span class="skill-tag highlight">DINOv2 (ViT-B/14)</span>
-          <span class="skill-tag">Vision Transformers</span>
-          <span class="skill-tag">CLIP</span>
-        </div>
-      </div>
-
-      <div class="skill-group">
-        <h3>Systems &amp; Tools</h3>
-        <div class="skill-tags">
-          <span class="skill-tag">Docker</span>
-          <span class="skill-tag">COLMAP</span>
-          <span class="skill-tag">GDAL / Rasterio</span>
-          <span class="skill-tag">Spark / Dask</span>
-          <span class="skill-tag">Git</span>
-          <span class="skill-tag">Linux</span>
-          <span class="skill-tag">JupyterLab</span>
-        </div>
-      </div>
-
-    </div>
-  </div>
-</section>
-
-<!-- ─── CONTACT ─── -->
-<section id="contact">
-  <div class="wrapper">
-    <div class="contact-inner">
-      <h2>Let's Connect</h2>
-      <p>
-        Based in College Station, TX. Actively seeking <strong>research internships and full-time roles</strong> in Computer Vision, 3D Reconstruction, Neural Rendering, and Generative Models. Open to both academic labs and industry research teams.
-      </p>
-      <div class="contact-links">
-        <a href="mailto:mayesh@tamu.edu" class="btn btn-primary">
-          <i class="far fa-envelope"></i> mayesh@tamu.edu
-        </a>
-        <a href="https://www.linkedin.com/in/mayesh-mohapatra/" target="_blank" class="btn btn-ghost">
-          <i class="fab fa-linkedin-in"></i> LinkedIn
-        </a>
-        <a href="Mohapatra_Mayesh.pdf" target="_blank" class="btn btn-ghost">
-          <i class="fas fa-file-alt"></i> Full Resume
-        </a>
-      </div>
-      <div class="footer-line">
-        <span>© 2026 Mayesh Mohapatra</span>
-        <span>College Station, TX</span>
+      <div>
+        <h3 class="small-head">Toolkit</h3>
+        <dl class="kit">
+          <div><dt>Vision</dt><dd>PyTorch, ViTs and foundation models (DINOv2, SAM, Grounding DINO), detection (YOLOv8, Faster R-CNN), self-supervised learning</dd></div>
+          <div><dt>Generative</dt><dd>Diffusion Transformers, DDPM, flow matching, classifier-free guidance, Diffusers, GANs</dd></div>
+          <div><dt>3D</dt><dd>Gaussian splatting, NeRF, implicit surfaces (SDFs, occupancy networks), SMPL, multi-view geometry</dd></div>
+          <div><dt>Agents</dt><dd>Tool use and code execution, function calling, RAG (FAISS, BM25), LangGraph, LLM evaluation</dd></div>
+          <div><dt>Data</dt><dd>GDAL, Rasterio, HDF5, Spark, Dask, Kafka</dd></div>
+          <div><dt>Deploy</dt><dd>INT8 quantization, mixed precision, FastAPI, Docker, Redis, Kubernetes, AWS</dd></div>
+          <div><dt>Languages</dt><dd>Python, C++, CUDA, SQL, Java</dd></div>
+        </dl>
       </div>
     </div>
   </div>
 </section>
 
-<script>
-// ─── TYPEWRITER ───
-const roles = [
-  "Generative Image Synthesis",
-  "Diffusion Transformers",
-  "Flow Matching",
-  "3D Human Reconstruction",
-  "Neural Rendering"
-];
-const el = document.getElementById('role-text');
-let ri = 0, ci = 0, deleting = false;
-function typeLoop() {
-  const cur = roles[ri];
-  if (deleting) {
-    el.textContent = cur.slice(0, ci - 1); ci--;
-    if (ci === 0) { deleting = false; ri = (ri + 1) % roles.length; setTimeout(typeLoop, 400); return; }
-    setTimeout(typeLoop, 45);
-  } else {
-    el.textContent = cur.slice(0, ci + 1); ci++;
-    if (ci === cur.length) { deleting = true; setTimeout(typeLoop, 2200); return; }
-    setTimeout(typeLoop, 90);
-  }
-}
-setTimeout(typeLoop, 600);
+<!-- ───────── contact ───────── -->
+<section id="contact" class="block contact">
+  <div class="wrap">
+    <h2>Get in touch</h2>
+    <p>I graduate in May 2027 and I'm looking for a full-time role in AI research, applied AI or ML engineering. If your team works on vision, generative models or AI for science, I'd be glad to talk. Email is the best way to reach me.</p>
+    <p class="contact-mail"><a href="mailto:mayesh@tamu.edu">mayesh@tamu.edu</a></p>
+    <ul class="links">
+      <li><a href="Mohapatra_Mayesh.pdf" target="_blank" rel="noopener">CV</a></li>
+      <li><a href="https://scholar.google.com/citations?user=2IRfuAcAAAAJ&amp;hl=en" target="_blank" rel="noopener">Scholar</a></li>
+      <li><a href="https://github.com/MayeshMohapatra" target="_blank" rel="noopener">GitHub</a></li>
+      <li><a href="https://www.linkedin.com/in/mayesh-mohapatra/" target="_blank" rel="noopener">LinkedIn</a></li>
+    </ul>
+  </div>
+</section>
 
-// ─── SMOOTH SCROLL ───
-document.querySelectorAll('a[href^="#"]').forEach(a => {
-  a.addEventListener('click', e => {
-    const t = document.querySelector(a.getAttribute('href'));
-    if (t) { e.preventDefault(); t.scrollIntoView({ behavior: 'smooth' }); }
-  });
-});
+</main>
 
-// ─── NAV SHADOW ON SCROLL ───
-const navbar = document.getElementById('navbar');
-window.addEventListener('scroll', () => {
-  navbar.style.boxShadow = window.scrollY > 20 ? '0 1px 12px rgba(0,0,0,0.06)' : 'none';
-});
+<footer class="foot wrap">
+  <span>© 2026 Mayesh Mohapatra</span>
+  <span>College Station, Texas</span>
+</footer>
 
-// ─── MOBILE MENU ───
-function toggleMobileMenu() {
-  let menu = document.getElementById('mobile-nav');
-  if (menu) { menu.remove(); return; }
-  menu = document.createElement('div');
-  menu.id = 'mobile-nav';
-  menu.style.cssText = `position:fixed;top:56px;left:0;right:0;z-index:99;background:var(--bg);border-bottom:1px solid var(--border);padding:8px 20px 16px;`;
-  const links = ['#experience','#education','#projects','#publications','#skills','#contact'];
-  const labels = ['Experience','Education','Projects','Publications','Skills','Contact'];
-  links.forEach((href, i) => {
-    const a = document.createElement('a');
-    a.href = href; a.textContent = labels[i];
-    a.style.cssText = 'display:block;padding:10px 0;font-size:0.9rem;color:var(--text-muted);text-decoration:none;border-bottom:1px solid var(--border);';
-    a.addEventListener('click', () => menu.remove());
-    menu.appendChild(a);
-  });
-  document.body.appendChild(menu);
-}
-
-// ─── BACKGROUND: gentle scrolling dot mesh ───
-// A faint latent grid that drifts and parallaxes as the page scrolls.
-(function() {
-  const canvas = document.getElementById('bg-canvas');
-  if (!canvas) return;
-  const ctx = canvas.getContext('2d');
-  let W, H;
-  const SPACING = 46;
-  const ACCENT = '39,84,197';
-  let scrollY = 0, targetScroll = 0;
-
-  function resize() {
-    W = canvas.width = window.innerWidth;
-    H = canvas.height = window.innerHeight;
-  }
-  window.addEventListener('resize', resize);
-  resize();
-
-  window.addEventListener('scroll', () => { targetScroll = window.scrollY; }, { passive: true });
-
-  let t = 0;
-  function draw() {
-    t += 0.004;
-    scrollY += (targetScroll - scrollY) * 0.08;
-    ctx.clearRect(0, 0, W, H);
-
-    const offset = (scrollY * 0.15) % SPACING;
-    const cols = Math.ceil(W / SPACING) + 2;
-    const rows = Math.ceil(H / SPACING) + 2;
-
-    for (let r = 0; r < rows; r++) {
-      for (let c = 0; c < cols; c++) {
-        const baseX = c * SPACING;
-        const baseY = r * SPACING - offset;
-        const wave = Math.sin(baseX * 0.012 + t + r * 0.3) * 3
-                   + Math.cos(baseY * 0.012 + t * 0.8) * 3;
-        const x = baseX + wave;
-        const y = baseY + wave * 0.5;
-        const pulse = 0.5 + 0.5 * Math.sin(baseX * 0.02 + baseY * 0.02 + t * 1.5);
-        const alpha = 0.05 + pulse * 0.06;
-        ctx.beginPath();
-        ctx.arc(x, y, 1.1, 0, Math.PI * 2);
-        ctx.fillStyle = `rgba(${ACCENT},${alpha})`;
-        ctx.fill();
-      }
-    }
-    requestAnimationFrame(draw);
-  }
-  draw();
-})();
-
-// ─── HERO: noise → recognizable subject (image diffusion) ───
-// Particles begin as 2D static noise, then "denoise" into a recognizable
-// silhouette — cycling through a person, a bird, and a cat. Each subject is
-// drawn to an offscreen canvas and sampled for point targets, so the shapes
-// are always recognizable. Evokes diffusion-based image generation.
-(function() {
-  const canvas = document.getElementById('hero-canvas');
-  if (!canvas) return;
-  const ctx = canvas.getContext('2d');
-  const DPR = Math.min(window.devicePixelRatio || 1, 2);
-
-  const W = () => canvas.getBoundingClientRect().width;
-  const H = () => canvas.getBoundingClientRect().height;
-
-  function setupCanvas() {
-    const r = canvas.getBoundingClientRect();
-    canvas.width = r.width * DPR;
-    canvas.height = r.height * DPR;
-    ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
-  }
-  setupCanvas();
-
-  const N = 300;
-  const ACCENT = [39, 84, 197];
-  const GRAY = [150, 148, 140];
-
-  const SUBJECTS = [
-    {
-      name: 'a person',
-      draw: (c, s) => {
-        c.beginPath();
-        c.arc(50, 22, 11, 0, Math.PI * 2);
-        c.fill();
-        c.beginPath();
-        c.moveTo(39, 40);
-        c.quadraticCurveTo(50, 33, 61, 40);
-        c.lineTo(64, 74);
-        c.quadraticCurveTo(50, 80, 36, 74);
-        c.closePath();
-        c.fill();
-        c.beginPath();
-        c.moveTo(40, 42); c.lineTo(26, 64); c.lineTo(31, 67); c.lineTo(44, 48); c.closePath(); c.fill();
-        c.beginPath();
-        c.moveTo(60, 42); c.lineTo(74, 64); c.lineTo(69, 67); c.lineTo(56, 48); c.closePath(); c.fill();
-        c.beginPath();
-        c.moveTo(42, 73); c.lineTo(40, 96); c.lineTo(46, 96); c.lineTo(49, 74); c.closePath(); c.fill();
-        c.beginPath();
-        c.moveTo(58, 73); c.lineTo(60, 96); c.lineTo(54, 96); c.lineTo(51, 74); c.closePath(); c.fill();
-      }
-    },
-    {
-      name: 'a bird',
-      draw: (c, s) => {
-        c.beginPath();
-        c.ellipse(46, 56, 22, 13, -0.25, 0, Math.PI * 2);
-        c.fill();
-        c.beginPath();
-        c.arc(70, 40, 9, 0, Math.PI * 2);
-        c.fill();
-        c.beginPath();
-        c.moveTo(78, 38); c.lineTo(90, 36); c.lineTo(78, 44); c.closePath(); c.fill();
-        c.beginPath();
-        c.moveTo(40, 50);
-        c.quadraticCurveTo(20, 30, 14, 52);
-        c.quadraticCurveTo(30, 54, 44, 60);
-        c.closePath();
-        c.fill();
-        c.beginPath();
-        c.moveTo(30, 66); c.lineTo(26, 84); c.lineTo(32, 70); c.closePath(); c.fill();
-        c.beginPath();
-        c.moveTo(40, 66); c.lineTo(40, 86); c.lineTo(46, 70); c.closePath(); c.fill();
-        c.beginPath();
-        c.moveTo(24, 60); c.lineTo(6, 66); c.lineTo(24, 68); c.closePath(); c.fill();
-      }
-    },
-    {
-      name: 'a cat',
-      draw: (c, s) => {
-        c.beginPath();
-        c.arc(42, 40, 16, 0, Math.PI * 2);
-        c.fill();
-        c.beginPath();
-        c.moveTo(30, 30); c.lineTo(26, 12); c.lineTo(40, 26); c.closePath(); c.fill();
-        c.beginPath();
-        c.moveTo(54, 30); c.lineTo(58, 12); c.lineTo(44, 26); c.closePath(); c.fill();
-        c.beginPath();
-        c.moveTo(34, 52);
-        c.quadraticCurveTo(40, 92, 60, 90);
-        c.quadraticCurveTo(70, 89, 70, 78);
-        c.quadraticCurveTo(58, 80, 54, 54);
-        c.closePath();
-        c.fill();
-        c.beginPath();
-        c.moveTo(66, 80);
-        c.quadraticCurveTo(92, 76, 84, 52);
-        c.quadraticCurveTo(80, 64, 64, 70);
-        c.closePath();
-        c.fill();
-      }
-    }
-  ];
-
-  function sampleShape(subject) {
-    const S = 100;
-    const off = document.createElement('canvas');
-    off.width = S; off.height = S;
-    const octx = off.getContext('2d');
-    octx.fillStyle = '#000';
-    subject.draw(octx, S);
-    const data = octx.getImageData(0, 0, S, S).data;
-
-    const filled = [];
-    for (let y = 0; y < S; y++) {
-      for (let x = 0; x < S; x++) {
-        if (data[(y * S + x) * 4 + 3] > 128) filled.push([x, y]);
-      }
-    }
-    const pts = [];
-    if (filled.length === 0) return pts;
-    for (let i = 0; i < N; i++) {
-      const [px, py] = filled[Math.floor(Math.random() * filled.length)];
-      pts.push({ x: (px / S - 0.5) * 2, y: (py / S - 0.5) * 2 });
-    }
-    return pts;
-  }
-
-  const subjectTargets = SUBJECTS.map(sampleShape);
-
-  let particles = [];
-  function initParticles() {
-    particles = Array.from({ length: N }, () => ({
-      nx: (Math.random() * 2 - 1),
-      ny: (Math.random() * 2 - 1),
-      size: 1.3 + Math.random() * 1.2,
-      jPhase: Math.random() * Math.PI * 2,
-      jit: 0.5 + Math.random() * 0.8
-    }));
-  }
-  initParticles();
-
-  const T_NOISE = 55, T_FORM = 95, T_HOLD = 150, T_OUT = 70;
-  const CYCLE = T_NOISE + T_FORM + T_HOLD + T_OUT;
-  let frame = 0;
-  let subjectIdx = 0;
-
-  function ease(t) { return t < 0.5 ? 2*t*t : -1 + (4 - 2*t)*t; }
-  function lerp(a, b, t) { return a + (b - a) * t; }
-
-  let af;
-  function animate() {
-    af = requestAnimationFrame(animate);
-    const w = W(), h = H();
-    const cx = w / 2, cy = h / 2 - 6;
-    const scale = Math.min(w, h) * 0.42;
-    ctx.clearRect(0, 0, w, h);
-
-    frame++;
-    if (frame >= CYCLE) {
-      frame = 0;
-      subjectIdx = (subjectIdx + 1) % SUBJECTS.length;
-    }
-
-    let formP, structured, dissolveP = 0;
-    if (frame < T_NOISE) {
-      formP = 0; structured = 0;
-    } else if (frame < T_NOISE + T_FORM) {
-      formP = ease((frame - T_NOISE) / T_FORM);
-      structured = formP;
-    } else if (frame < T_NOISE + T_FORM + T_HOLD) {
-      formP = 1; structured = 1;
-    } else {
-      const op = (frame - T_NOISE - T_FORM - T_HOLD) / T_OUT;
-      formP = 1 - ease(op);
-      structured = formP;
-      dissolveP = op;
-    }
-
-    const tgt = subjectTargets[subjectIdx];
-
-    const rendered = particles.map((p, i) => {
-      const t = tgt[i] || { x: 0, y: 0 };
-      const formX = cx + t.x * scale;
-      const formY = cy + t.y * scale;
-      const noiseX = cx + p.nx * w * 0.44;
-      const noiseY = cy + p.ny * h * 0.42;
-      const jx = Math.sin(frame * 0.05 + p.jPhase) * p.jit * (1 - structured) * 16;
-      const jy = Math.cos(frame * 0.045 + p.jPhase) * p.jit * (1 - structured) * 16;
-      const x = lerp(noiseX + jx, formX, formP);
-      const y = lerp(noiseY + jy, formY, formP);
-      return { x, y, base: p, structured };
-    });
-
-    if (structured > 0.6) {
-      const edgeA = (structured - 0.6) / 0.4 * 0.12 * (1 - dissolveP);
-      ctx.strokeStyle = `rgba(${ACCENT[0]},${ACCENT[1]},${ACCENT[2]},${edgeA})`;
-      ctx.lineWidth = 0.5;
-      const thresh = Math.min(w, h) * 0.07;
-      for (let i = 0; i < rendered.length; i += 2) {
-        for (let j = i + 1; j < Math.min(i + 10, rendered.length); j++) {
-          const a = rendered[i], b = rendered[j];
-          const dx = a.x - b.x, dy = a.y - b.y;
-          const d = Math.sqrt(dx*dx + dy*dy);
-          if (d < thresh) {
-            ctx.globalAlpha = edgeA * (1 - d / thresh);
-            ctx.beginPath();
-            ctx.moveTo(a.x, a.y);
-            ctx.lineTo(b.x, b.y);
-            ctx.stroke();
-          }
-        }
-      }
-      ctx.globalAlpha = 1;
-    }
-
-    rendered.forEach(rp => {
-      const cleanness = rp.structured;
-      const cr = Math.round(lerp(GRAY[0], ACCENT[0], cleanness));
-      const cg = Math.round(lerp(GRAY[1], ACCENT[1], cleanness));
-      const cb = Math.round(lerp(GRAY[2], ACCENT[2], cleanness));
-      const a = (0.42 + cleanness * 0.5) * (1 - dissolveP * 0.5);
-      const size = rp.base.size * (0.8 + cleanness * 0.45);
-      ctx.beginPath();
-      ctx.arc(rp.x, rp.y, Math.max(0.7, size), 0, Math.PI * 2);
-      ctx.fillStyle = `rgba(${cr},${cg},${cb},${a})`;
-      ctx.fill();
-    });
-
-    let label;
-    if (frame < T_NOISE) label = 'sampling noise';
-    else if (frame < T_NOISE + T_FORM) label = 'denoising';
-    else if (frame < T_NOISE + T_FORM + T_HOLD) label = 'generated: ' + SUBJECTS[subjectIdx].name;
-    else label = 'resampling';
-
-    ctx.save();
-    ctx.font = "400 11px 'DM Sans', sans-serif";
-    ctx.fillStyle = 'rgba(107,104,96,0.6)';
-    ctx.textAlign = 'center';
-    ctx.fillText(label, cx, h - 6);
-    ctx.restore();
-  }
-
-  let rt;
-  window.addEventListener('resize', () => {
-    clearTimeout(rt);
-    rt = setTimeout(() => {
-      cancelAnimationFrame(af);
-      setupCanvas();
-      animate();
-    }, 150);
-  });
-
-  animate();
-})();
-</script>
-
+<script src="assets/figures.js" defer></script>
+<script src="assets/site.js" defer></script>
 </body>
 </html>

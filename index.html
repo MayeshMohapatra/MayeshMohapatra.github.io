@@ -84,7 +84,7 @@
         <h3>Agentic AI for biodiversity science</h3>
         <p>I'm researching computer vision and agentic AI for biodiversity science: how visual representations of organisms, paired with LLM agents that can call tools and run analyses, can help scientists form hypotheses and check them against data.</p>
         <ul class="did">
-          <li>Building agentic workflows in which tool-calling LLM agents propose, critique, rank and test scientific hypotheses, with every test run as code against real data.</li>
+          <li>Building agentic workflows in which tool-calling LLM agents explore data, propose hypotheses, test them in code, reflect on the results, and check what survives against established literature.</li>
           <li>Working with collaborators at Imageomics (Ohio State), MIT, Boston University and Virginia Tech.</li>
         </ul>
         <dl class="meta">
@@ -95,14 +95,14 @@
       <figure class="fig" data-fig="agents">
         <div class="fig-stage"><canvas aria-hidden="true"></canvas></div>
         <div class="fig-steps" role="group" aria-label="Figure steps">
-          <button type="button" data-desc="Agents start from observations and the variables recorded alongside them.">Observe</button>
-          <button type="button" data-desc="A generator agent drafts several candidate hypotheses.">Propose</button>
-          <button type="button" data-desc="A critic agent looks for confounds and weak evidence; some hypotheses are dropped.">Critique</button>
-          <button type="button" data-desc="The survivors are ranked by plausibility and how testable they are.">Rank</button>
-          <button type="button" data-desc="The top hypothesis is tested with code against the data, and the result feeds the next round.">Test</button>
+          <button type="button" data-desc="The agent reads the dataset: images and the variables recorded with each observation.">Read data</button>
+          <button type="button" data-desc="It drafts candidate hypotheses about patterns it noticed.">Hypothesize</button>
+          <button type="button" data-desc="Each hypothesis is tested with code against the data. Some hold up, some don't.">Test on data</button>
+          <button type="button" data-desc="The agent reflects on all its results together: drops what failed and sharpens what survived.">Reflect</button>
+          <button type="button" data-desc="The refined hypotheses are checked against established findings in the literature, the closest thing to ground truth.">Check literature</button>
         </div>
         <p class="fig-desc" aria-live="polite"></p>
-        <figcaption><span>Fig. 1</span> The general propose–critique–rank–test loop. Illustration, not a result.</figcaption>
+        <figcaption><span>Fig. 1</span> An agent's research loop, from raw data to literature-checked hypotheses. Illustration, not a result.</figcaption>
       </figure>
     </article>
 
@@ -126,12 +126,12 @@
       <figure class="fig" data-fig="heart">
         <div class="fig-stage"><canvas aria-hidden="true"></canvas></div>
         <div class="fig-steps" role="group" aria-label="Figure steps">
-          <button type="button" data-desc="Short-axis MRI gives a few 2D contours of the ventricle, with large gaps between slices.">Sparse slices</button>
-          <button type="button" data-desc="A neural signed-distance field is fit to the contours and fills in the space between slices.">Implicit field</button>
-          <button type="button" data-desc="Its zero level set is a smooth, continuous 3D surface that can be measured and simulated.">3D surface</button>
+          <button type="button" data-desc="Short-axis MRI gives separate 2D slices, each a contour of the ventricle wall with gaps in between.">2D slices</button>
+          <button type="button" data-desc="The slices are aligned into one scan, and a neural signed-distance field fills the gaps between them.">Stacked scan</button>
+          <button type="button" data-desc="Its zero level set is a smooth, continuous 3D ventricle that can be measured and simulated.">3D surface</button>
         </div>
         <p class="fig-desc" aria-live="polite"></p>
-        <figcaption><span>Fig. 2</span> From sparse contours to a continuous surface. Schematic of a left ventricle.</figcaption>
+        <figcaption><span>Fig. 2</span> From 2D MRI slices to one stacked scan to a 3D ventricle surface. Illustration, not patient data.</figcaption>
       </figure>
     </article>
 
@@ -157,10 +157,16 @@
           <button type="button" data-desc="Sampling starts from pure Gaussian noise.">t = 1000</button>
           <button type="button" data-desc="Each denoising step removes a little noise; coarse layout shows up first.">t = 600</button>
           <button type="button" data-desc="The overall shape is settled; fine detail is still noisy.">t = 250</button>
-          <button type="button" data-desc="A clean sample. Guidance decides which sample you land on.">t = 0</button>
+          <button type="button" data-desc="A clean sample. Same starting noise, different condition: switch the species below.">t = 0</button>
+        </div>
+        <div class="fig-conds" role="group" aria-label="Condition">
+          <span>condition</span>
+          <button type="button" aria-pressed="true">cardinal</button>
+          <button type="button" aria-pressed="false">blue jay</button>
+          <button type="button" aria-pressed="false">goldfinch</button>
         </div>
         <p class="fig-desc" aria-live="polite"></p>
-        <figcaption><span>Fig. 3</span> Reverse diffusion on a 28 × 28 grid, x<sub>t</sub> = √ᾱ<sub>t</sub> x<sub>0</sub> + √(1 − ᾱ<sub>t</sub>) ε. Illustration.</figcaption>
+        <figcaption><span>Fig. 3</span> Class-conditional reverse diffusion on a 64 × 64 image, x<sub>t</sub> = √ᾱ<sub>t</sub> x<sub>0</sub> + √(1 − ᾱ<sub>t</sub>) ε. Illustration.</figcaption>
       </figure>
     </article>
 
@@ -213,12 +219,16 @@
       <figure class="fig" data-fig="cyclone">
         <div class="fig-stage"><canvas aria-hidden="true"></canvas></div>
         <div class="fig-steps" role="group" aria-label="Figure steps">
-          <button type="button" data-desc="Infrared imagery: cold, high cloud tops show up bright.">IR frame</button>
-          <button type="button" data-desc="Stage one locates the storm center as latitude and longitude.">Locate</button>
-          <button type="button" data-desc="Stage two estimates intensity from a crop around that center.">Intensity</button>
+          <button type="button" data-desc="Depression, 17–27 kt: a loose cluster of thunderstorms with no clear center yet. Stage one still has to find one.">D</button>
+          <button type="button" data-desc="Deep depression, 28–33 kt: convection starts to curve around a center.">DD</button>
+          <button type="button" data-desc="Cyclonic storm, 34–47 kt: spiral bands form; this is when a storm gets a name.">CS</button>
+          <button type="button" data-desc="Severe cyclonic storm, 48–63 kt: a dense overcast of cold cloud covers the center.">SCS</button>
+          <button type="button" data-desc="Very severe cyclonic storm, 64–89 kt: an eye opens in the overcast.">VSCS</button>
+          <button type="button" data-desc="Extremely severe cyclonic storm, 90–119 kt: a sharp, clear eye ringed by the coldest cloud tops.">ESCS</button>
+          <button type="button" data-desc="Super cyclonic storm, 120 kt and above: large, symmetric and tightly organized. Stage two reads intensity from cues like these.">SuCS</button>
         </div>
         <p class="fig-desc" aria-live="polite"></p>
-        <figcaption><span>Fig. 5</span> The two-stage detector. Synthetic storm; coordinates and class are made up.</figcaption>
+        <figcaption><span>Fig. 5</span> One synthetic storm intensifying through the IMD scale while the detector tracks its center and class. Illustration, not real imagery.</figcaption>
       </figure>
     </article>
   </div>

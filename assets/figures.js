@@ -55,174 +55,233 @@
     ctx.arcTo(x, y + h, x, y, r); ctx.arcTo(x, y, x + w, y, r); ctx.closePath();
   }
 
-  /* ═════════════ Fig 1 · agent loop ═════════════ */
+  /* ═════════════ Fig 1 · agent: read → hypothesize → test → reflect → literature ═════════════ */
   var agents = {
     ambient: true,
     init: function () {
-      var r = rng(7), pts = [];
-      for (var i = 0; i < 34; i++) {
-        var x = r();
-        pts.push([x, clamp(0.22 + 0.55 * x + gauss(r) * 0.1, 0.04, 0.96)]);
-      }
-      return { pts: pts };
+      var r = rng(7), pal = [0, 0.3, 0.55, 0.8], rows = [];
+      for (var i = 0; i < 9; i++) rows.push({ hue: pal[Math.floor(r() * pal.length)], v: [r(), r(), r()] });
+      return { rows: rows };
     },
     draw: function (ctx, w, h, p, t, S) {
       var f = fs(w), lw = Math.max(1, w / 420);
+      var a1 = seg(p, 0), a2 = seg(p, 1), a3 = seg(p, 2), a4 = seg(p, 3);
       ctx.lineWidth = lw;
-      // data panel
-      var dx = w * 0.06, dy = h * 0.22, dw = w * 0.3, dh = h * 0.56;
-      var dAct = Math.max(near(p, 0), near(p, 4));
-      ctx.strokeStyle = rgba(mix(C.ink3, C.accent, dAct));
-      ctx.beginPath(); ctx.moveTo(dx, dy); ctx.lineTo(dx, dy + dh); ctx.lineTo(dx + dw, dy + dh); ctx.stroke();
-      mono(ctx, f); ctx.fillStyle = rgba(dAct > 0.5 ? C.ink : C.ink3); ctx.textAlign = 'left';
-      ctx.fillText('data', dx, dy - f * 0.9);
-      ctx.fillStyle = rgba(C.ink2, 0.85);
-      S.pts.forEach(function (q) {
-        ctx.beginPath(); ctx.arc(dx + 6 + q[0] * (dw - 12), dy + dh - 6 - q[1] * (dh - 12), Math.max(1.6, w / 230), 0, TAU); ctx.fill();
+
+      // dataset table
+      var tx = w * 0.04, ty = h * 0.22, tw = w * 0.27, nR = S.rows.length, rh = h * 0.66 / nR;
+      mono(ctx, f); ctx.fillStyle = rgba(C.ink3); ctx.textAlign = 'left';
+      ctx.fillText('dataset', tx, ty - f * 0.8);
+      var scanA = near(p, 0) * (1 - a1 * 0.6), scanRow = reduce ? -1 : Math.floor((t * 2.2) % nR);
+      var testA = near(p, 2);
+      S.rows.forEach(function (rw, i) {
+        var y = ty + i * rh;
+        if (i === scanRow && scanA > 0) { ctx.fillStyle = rgba(C.accent, 0.16 * scanA); ctx.fillRect(tx - 3, y, tw + 6, rh); }
+        if (testA > 0 && i % 2 === 0) { ctx.fillStyle = rgba(C.accent, 0.08 * testA); ctx.fillRect(tx - 3, y, tw + 6, rh); }
+        ctx.strokeStyle = rgba(C.rule); ctx.beginPath(); ctx.moveTo(tx, y + rh); ctx.lineTo(tx + tw, y + rh); ctx.stroke();
+        var s = rh * 0.62;
+        ctx.fillStyle = rgba(mix(C.accent, C.ink3, rw.hue), 0.85); ctx.fillRect(tx, y + (rh - s) / 2, s, s);
+        var bx = tx + s + w * 0.015, bw = tx + tw - bx;
+        rw.v.forEach(function (v, k) {
+          ctx.fillStyle = rgba(C.ink3, 0.7);
+          ctx.fillRect(bx + k * bw / 3, y + rh * 0.42, (bw / 3 - 4) * (0.25 + 0.75 * v), Math.max(2, rh * 0.16));
+        });
       });
-      // fitted line during test
-      var e = seg(p, 3);
-      if (e > 0) {
-        ctx.strokeStyle = rgba(C.accent); ctx.lineWidth = lw * 1.8;
-        var x1 = dx + 6, y1 = dy + dh - 6 - 0.22 * (dh - 12);
-        var x2 = dx + 6 + e * (dw - 12), y2 = dy + dh - 6 - (0.22 + 0.55 * e) * (dh - 12);
-        ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2, y2); ctx.stroke();
-        ctx.lineWidth = lw;
+      ctx.strokeStyle = rgba(C.ink3); ctx.beginPath(); ctx.moveTo(tx, ty); ctx.lineTo(tx + tw, ty); ctx.stroke();
+
+      // agent
+      var ax = w * 0.545, ay = h * 0.11, R = Math.min(w, h) * 0.05;
+      var act = Math.max(near(p, 0), near(p, 1), near(p, 3));
+      rrect(ctx, ax - R, ay - R * 0.85, R * 2, R * 1.7, R * 0.45);
+      ctx.fillStyle = rgba(C.paper); ctx.fill();
+      ctx.lineWidth = lw * (1 + act); ctx.strokeStyle = rgba(mix(C.ink3, C.accent, act)); ctx.stroke();
+      var foci = [[tx + tw / 2, ty + h * 0.33], [w * 0.55, h * 0.5], [tx + tw / 2, ty + h * 0.33], [w * 0.55, h * 0.5], [w * 0.85, h * 0.5]];
+      var fi = clamp(Math.floor(p), 0, 3), ff = ease(clamp(p - fi));
+      var fx = lerp(foci[fi][0], foci[fi + 1][0], ff) - ax, fy = lerp(foci[fi][1], foci[fi + 1][1], ff) - ay, fl = Math.hypot(fx, fy) || 1;
+      ctx.fillStyle = rgba(C.ink);
+      [-1, 1].forEach(function (sg) {
+        ctx.beginPath(); ctx.arc(ax + sg * R * 0.42 + fx / fl * R * 0.16, ay - R * 0.05 + fy / fl * R * 0.16, R * 0.13, 0, TAU); ctx.fill();
+      });
+      mono(ctx, f); ctx.textAlign = 'left'; ctx.fillStyle = rgba(C.ink3);
+      ctx.fillText('LLM agent', ax + R + 8, ay + f * 0.35);
+      if (scanA > 0 && scanRow >= 0) {
+        ctx.setLineDash([3, 4]); ctx.strokeStyle = rgba(C.accent, 0.75 * scanA); ctx.lineWidth = lw;
+        ctx.beginPath(); ctx.moveTo(ax - R, ay + R * 0.3); ctx.lineTo(tx + tw + 4, ty + scanRow * rh + rh / 2); ctx.stroke();
+        ctx.setLineDash([]);
+      }
+      // reflection loop around the agent
+      var rA = near(p, 3);
+      if (rA > 0) {
+        var rot = reduce ? 0 : t * 1.6, rr0 = R * 1.55;
+        ctx.strokeStyle = rgba(C.accent, rA); ctx.lineWidth = lw * 1.4;
+        ctx.beginPath(); ctx.arc(ax, ay, rr0, rot, rot + TAU * 0.72); ctx.stroke();
+        var ea = rot + TAU * 0.72, ex = ax + Math.cos(ea) * rr0, ey = ay + Math.sin(ea) * rr0;
+        arrow(ctx, ex - Math.cos(ea + P2) * 2, ey - Math.sin(ea + P2) * 2, ex + Math.cos(ea + P2) * 2, ey + Math.sin(ea + P2) * 2, rgba(C.accent, rA), 6);
+        mono(ctx, f); ctx.textAlign = 'right'; ctx.fillStyle = rgba(C.accent, rA);
+        ctx.fillText('reflect', ax - rr0 - 6, ay + f * 0.35);
       }
 
-      // nodes
-      var bw = w * 0.2, bh = h * 0.11;
-      var N = [
-        { x: w * 0.6, y: h * 0.22, label: 'propose' },
-        { x: w * 0.86, y: h * 0.22, label: 'critique' },
-        { x: w * 0.86, y: h * 0.78, label: 'rank' },
-        { x: w * 0.6, y: h * 0.78, label: 'test' }
-      ];
-      var inP = { x: dx + dw + 4, y: dy + dh * 0.12 }, outP = { x: dx + dw + 4, y: dy + dh * 0.9 };
-      var edge = rgba(C.ink3, 0.9);
-      arrow(ctx, inP.x, inP.y, N[0].x - bw / 2 - 4, N[0].y, edge);
-      arrow(ctx, N[0].x + bw / 2 + 4, N[0].y, N[1].x - bw / 2 - 4, N[1].y, edge);
-      arrow(ctx, N[1].x, N[1].y + bh / 2 + 4, N[2].x, N[2].y - bh / 2 - 4, edge);
-      arrow(ctx, N[2].x - bw / 2 - 4, N[2].y, N[3].x + bw / 2 + 4, N[3].y, edge);
-      // test → data (dashed, flows at the end)
-      ctx.setLineDash([4, 4]);
-      ctx.lineDashOffset = -t * 18;
-      arrow(ctx, N[3].x - bw / 2 - 4, N[3].y, outP.x, outP.y, rgba(mix(C.ink3, C.accent, seg(p, 3))));
-      ctx.setLineDash([]);
+      // hypothesis cards
+      var cx0 = w * 0.41, cw = w * 0.27, ch = h * 0.15, cys = [h * 0.33, h * 0.53, h * 0.73];
+      var verdict = [1, 0, 1], slope = [0.72, 0.02, 0.42];
+      var toCards = near(p, 1);
+      if (toCards > 0) arrow(ctx, ax, ay + R * 0.95, ax, cys[0] - ch / 2 - 5, rgba(C.accent, toCards), 6);
+      for (var k = 0; k < 3; k++) {
+        var app = clamp(a1 * 3 - k * 0.9);
+        if (app <= 0) continue;
+        var y = cys[k] - ch / 2, dead = k === 1 ? a3 : 0, refined = k !== 1 ? a3 : 0, lit = k !== 1 ? a4 : 0;
+        var base = app * (1 - dead * 0.65);
+        ctx.globalAlpha = base;
+        rrect(ctx, cx0, y, cw, ch, 4); ctx.fillStyle = rgba(C.paper); ctx.fill();
+        ctx.lineWidth = lw * (1 + Math.max(refined * 0.6, lit)); ctx.strokeStyle = rgba(mix(C.ink3, C.accent, Math.max(refined * 0.7, lit))); ctx.stroke();
+        mono(ctx, f, 500); ctx.textAlign = 'left'; ctx.fillStyle = rgba(C.ink);
+        ctx.fillText('H' + (k + 1) + (refined > 0.5 ? '′' : ''), cx0 + 8, y + f * 1.45);
+        ctx.fillStyle = rgba(C.ink3, 0.6);
+        var lh = Math.max(2, h * 0.008);
+        ctx.fillRect(cx0 + 8, y + ch * 0.5, cw * 0.36 * (refined > 0.5 ? 1.1 : 1), lh);
+        if (a2 <= 0) ctx.fillRect(cx0 + 8, y + ch * 0.7, cw * 0.26, lh);
+        if (a2 > 0) {
+          var px0 = cx0 + cw * 0.56, py0 = y + ch * 0.16, pw = cw * 0.36, ph = ch * 0.66;
+          ctx.globalAlpha = base * a2;
+          ctx.strokeStyle = rgba(C.ink3); ctx.lineWidth = lw;
+          ctx.beginPath(); ctx.moveTo(px0, py0); ctx.lineTo(px0, py0 + ph); ctx.lineTo(px0 + pw, py0 + ph); ctx.stroke();
+          var r2 = rng(30 + k);
+          ctx.fillStyle = rgba(C.ink2);
+          for (var d = 0; d < 9; d++) {
+            var xx = r2(), yy = clamp(0.2 + slope[k] * xx + (r2() - 0.5) * 0.35, 0.03, 0.97);
+            ctx.beginPath(); ctx.arc(px0 + 3 + xx * (pw - 6), py0 + ph - 3 - yy * (ph - 6), Math.max(1.2, w / 330), 0, TAU); ctx.fill();
+          }
+          ctx.strokeStyle = rgba(verdict[k] ? C.accent : C.ink3); ctx.lineWidth = lw * 1.5;
+          ctx.beginPath(); ctx.moveTo(px0 + 3, py0 + ph - 3 - 0.2 * (ph - 6));
+          ctx.lineTo(px0 + 3 + (pw - 6) * a2, py0 + ph - 3 - (0.2 + slope[k] * a2) * (ph - 6)); ctx.stroke();
+          mono(ctx, f * 0.9); ctx.textAlign = 'left'; ctx.fillStyle = rgba(verdict[k] ? C.accent : C.ink3);
+          ctx.fillText(verdict[k] ? 'holds' : 'fails', cx0 + 8, y + ch - f * 0.55);
+        }
+        if (dead > 0) {
+          ctx.globalAlpha = app; ctx.strokeStyle = rgba(C.accent); ctx.lineWidth = lw * 1.4;
+          ctx.beginPath(); ctx.moveTo(cx0 - 4, cys[k]); ctx.lineTo(cx0 - 4 + (cw + 8) * dead, cys[k]); ctx.stroke();
+        }
+        ctx.globalAlpha = 1;
+      }
+      // tests run against the data
+      if (testA > 0 && a1 > 0) {
+        ctx.setLineDash([3, 4]); ctx.strokeStyle = rgba(C.accent, 0.6 * testA); ctx.lineWidth = lw;
+        cys.forEach(function (cy) { ctx.beginPath(); ctx.moveTo(cx0 - 4, cy); ctx.lineTo(tx + tw + 6, cy); ctx.stroke(); });
+        ctx.setLineDash([]);
+      }
 
-      N.forEach(function (n, i) {
-        var act = near(p, i + 1);
-        rrect(ctx, n.x - bw / 2, n.y - bh / 2, bw, bh, 4);
+      // literature
+      var lx = w * 0.77, pw2 = w * 0.17, ph2 = h * 0.15, litA = 0.3 + 0.7 * Math.max(a4, near(p, 4));
+      mono(ctx, f); ctx.textAlign = 'left'; ctx.fillStyle = rgba(C.ink3);
+      ctx.fillText('literature', lx, cys[0] - ch / 2 - f * 0.8);
+      for (var j = 0; j < 3; j++) {
+        var py = cys[j] - ph2 / 2, hit = j !== 1 ? a4 : 0, fold = ph2 * 0.24;
+        ctx.globalAlpha = litA;
+        ctx.beginPath(); ctx.moveTo(lx, py); ctx.lineTo(lx + pw2 - fold, py); ctx.lineTo(lx + pw2, py + fold);
+        ctx.lineTo(lx + pw2, py + ph2); ctx.lineTo(lx, py + ph2); ctx.closePath();
         ctx.fillStyle = rgba(C.paper); ctx.fill();
-        ctx.lineWidth = lw * (1 + act);
-        ctx.strokeStyle = rgba(mix(C.ink3, C.accent, act)); ctx.stroke();
-        mono(ctx, f, act > 0.5 ? 500 : 400); ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-        ctx.fillStyle = rgba(act > 0.5 ? C.ink : C.ink2);
-        ctx.fillText(n.label, n.x, n.y + 1);
-      });
-      ctx.lineWidth = lw;
-
-      // hypotheses
-      var a = seg(p, 0), c = seg(p, 1), rk = seg(p, 2);
-      if (a > 0) {
-        var cx = w * 0.73, top = h * 0.39, gap = h * 0.08, cw = w * 0.1, ch = h * 0.058;
-        var order = [[0, 1], [1, 2], [2, 0]]; // [from row, to row] for H1, H2, H3
-        var score = [0.6, 0.2, 0.9];
-        for (var k = 0; k < 3; k++) {
-          var row = lerp(order[k][0], order[k][1], rk);
-          var y = top + row * gap, x = cx - cw / 2 - w * 0.04;
-          var dead = k === 1 ? c : 0;
-          var win = k === 2 ? seg(p, 3) : 0;
-          ctx.globalAlpha = a * (1 - dead * 0.6);
-          rrect(ctx, x, y, cw, ch, 3);
-          ctx.fillStyle = rgba(C.paper); ctx.fill();
-          ctx.strokeStyle = rgba(mix(C.ink3, C.accent, win)); ctx.lineWidth = lw * (1 + win); ctx.stroke();
-          mono(ctx, f * 0.92); ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-          ctx.fillStyle = rgba(C.ink);
-          ctx.fillText('H' + (k + 1), x + cw / 2, y + ch / 2 + 1);
-          if (dead > 0) {
-            ctx.strokeStyle = rgba(C.accent); ctx.lineWidth = lw * 1.4;
-            ctx.beginPath(); ctx.moveTo(x - 3, y + ch / 2); ctx.lineTo(x - 3 + (cw + 6) * dead, y + ch / 2); ctx.stroke();
-          }
-          // score bar while ranking
-          if (rk > 0 && k !== 1) {
-            ctx.fillStyle = rgba(k === 2 ? C.accent : C.ink3, 0.9);
-            ctx.fillRect(x + cw + 6, y + ch * 0.35, w * 0.07 * score[k] * rk, ch * 0.3);
-          }
-          ctx.globalAlpha = 1;
+        ctx.lineWidth = lw * (1 + hit * 0.8); ctx.strokeStyle = rgba(mix(C.ink3, C.accent, hit)); ctx.stroke();
+        ctx.fillStyle = rgba(C.ink3, 0.6);
+        for (var q = 0; q < 4; q++) ctx.fillRect(lx + 6, py + ph2 * (0.28 + q * 0.17), (pw2 - 14) * (q === 3 ? 0.5 : 0.82), Math.max(1.5, h * 0.006));
+        ctx.globalAlpha = 1;
+      }
+      if (a4 > 0) {
+        [0, 2].forEach(function (k) {
+          var x1 = cx0 + cw + 4, x2 = lx - 5, yk = cys[k];
+          ctx.strokeStyle = rgba(C.accent); ctx.lineWidth = lw * 1.4;
+          ctx.beginPath(); ctx.moveTo(x1, yk); ctx.lineTo(lerp(x1, x2, a4), yk); ctx.stroke();
+        });
+        var ck = clamp((a4 - 0.6) / 0.4);
+        if (ck > 0) {
+          ctx.strokeStyle = rgba(C.accent, ck); ctx.lineWidth = lw * 2; ctx.lineCap = 'round';
+          [0, 2].forEach(function (k) {
+            var bx = lx + pw2 * 0.62, by = cys[k] + ph2 * 0.18, u = ph2 * 0.22;
+            ctx.beginPath(); ctx.moveTo(bx, by); ctx.lineTo(bx + u * 0.4, by + u * 0.4); ctx.lineTo(bx + u * 1.1, by - u * 0.5); ctx.stroke();
+          });
+          ctx.lineCap = 'butt';
         }
       }
-      // pulse on test node when finished
-      var end = seg(p, 3);
-      if (end > 0.99 && !reduce) {
-        var ph = (t % 2.4) / 2.4;
-        ctx.strokeStyle = rgba(C.accent, 0.5 * (1 - ph));
-        rrect(ctx, N[3].x - bw / 2 - ph * 10, N[3].y - bh / 2 - ph * 10, bw + ph * 20, bh + ph * 20, 6);
-        ctx.stroke();
-      }
-      ctx.textBaseline = 'alphabetic';
     }
   };
 
-  /* ═════════════ Fig 2 · heart from slices ═════════════ */
+  /* ═════════════ Fig 2 · MRI slices → one stacked scan → 3D surface ═════════════ */
   var heart = {
     ambient: true,
     init: function () { return {}; },
     draw: function (ctx, w, h, p, t, S) {
       var a = seg(p, 0), b = seg(p, 1);
-      var lw = Math.max(1, w / 420);
-      var cx = w * 0.5, top = h * 0.2, H = h * 0.64, R = Math.min(w * 0.2, h * 0.27), k = 0.34;
+      var lw = Math.max(1, w / 420), f = fs(w);
+      var cx = w * 0.5, top = h * 0.19, H = h * 0.64, R = Math.min(w * 0.19, h * 0.26), k = 0.34;
       var rot = reduce ? 0.6 : 0.6 + t * 0.22;
       var beat = 0;
       if (!reduce && b > 0) {
         var ph = (t % 1.15) / 1.15;
         beat = Math.exp(-Math.pow((ph - 0.12) / 0.07, 2)) + 0.45 * Math.exp(-Math.pow((ph - 0.32) / 0.08, 2));
       }
-      var squeeze = 1 - 0.07 * beat * b;
+      var squeeze = 1 - 0.06 * beat * b;
       var Z0 = 0.04, M = 40;
+      var slices = [0.1, 0.26, 0.42, 0.58, 0.74, 0.88];
 
-      function pt(z, th) {
+      function pt(z, th, ox) {
         var prof = Math.sqrt(Math.max(0, 1 - Math.pow(z, 2.2)));
         var r = R * prof * (1 + 0.09 * Math.cos(th - rot)) * squeeze;
-        return [cx + r * Math.cos(th) + z * z * R * 0.18, top + z * H * (1 - 0.03 * beat * b) + r * Math.sin(th) * k];
+        return [cx + (ox || 0) + r * Math.cos(th) + z * z * R * 0.18, top + z * H * (1 - 0.03 * beat * b) + r * Math.sin(th) * k];
       }
-      function ring(z, colFront, colBack, width) {
+      function ring(z, colFront, colBack, width, ox) {
         ctx.lineWidth = width;
         for (var j = 0; j < M; j++) {
           var t0 = j / M * TAU, t1 = (j + 1) / M * TAU;
           var front = Math.sin((t0 + t1) / 2) > 0;
           if (!colBack && !front) continue;
           ctx.strokeStyle = front ? colFront : colBack;
-          var p0 = pt(z, t0), p1 = pt(z, t1);
+          var p0 = pt(z, t0, ox), p1 = pt(z, t1, ox);
           ctx.beginPath(); ctx.moveTo(p0[0], p0[1]); ctx.lineTo(p1[0], p1[1]); ctx.stroke();
         }
       }
-
-      // imaging planes
-      var slices = [0.1, 0.26, 0.42, 0.58, 0.74, 0.88];
-      var planeA = 1 - a * 0.85;
-      if (planeA > 0.02) {
-        ctx.strokeStyle = rgba(C.ink3, 0.35 * planeA); ctx.lineWidth = lw;
-        slices.forEach(function (z) {
-          var y = top + z * H, ex = R * 1.45, ey = R * k * 1.25, sk = R * 0.25;
-          ctx.beginPath();
-          ctx.moveTo(cx - ex + sk, y - ey); ctx.lineTo(cx + ex + sk, y - ey);
-          ctx.lineTo(cx + ex - sk, y + ey); ctx.lineTo(cx - ex - sk, y + ey); ctx.closePath(); ctx.stroke();
+      function ringPath(z, ox, scale) {
+        ctx.beginPath();
+        var c = pt(z, 0, ox), mx = 0, my = 0, pts = [];
+        for (var j = 0; j < M; j++) { var q = pt(z, j / M * TAU, ox); pts.push(q); mx += q[0]; my += q[1]; }
+        mx /= M; my /= M;
+        pts.forEach(function (q, i) {
+          var x = mx + (q[0] - mx) * scale, y = my + (q[1] - my) * scale;
+          if (i) ctx.lineTo(x, y); else ctx.moveTo(x, y);
         });
+        ctx.closePath();
+        return c;
       }
 
-      // implicit field: dense rings + meridians
-      if (a > 0 && b < 1) {
-        var fa = a * (1 - b);
+      // 1) MRI slices: each plane slides in from the left or right, then they line up into one stack
+      var planeFade = 1 - b * 0.8, spread = Math.max(0, Math.min(w * 0.2, w * 0.48 - R * 1.96));
+      slices.forEach(function (z, i) {
+        var side = i % 2 ? 1 : -1;
+        var ox = side * spread * (1 - ease(clamp((a - i * 0.07) / 0.65)));
+        var y = top + z * H, ex = R * 1.5, ey = R * k * 1.35, sk = R * 0.28;
+        ctx.globalAlpha = planeFade;
+        ctx.beginPath();
+        ctx.moveTo(cx + ox - ex + sk, y - ey); ctx.lineTo(cx + ox + ex + sk, y - ey);
+        ctx.lineTo(cx + ox + ex - sk, y + ey); ctx.lineTo(cx + ox - ex - sk, y + ey); ctx.closePath();
+        ctx.fillStyle = rgba(C.ink, 0.05 * (1 - b)); ctx.fill();
+        ctx.strokeStyle = rgba(C.ink3, 0.55 - 0.35 * a); ctx.lineWidth = lw; ctx.stroke();
+        // blood pool inside the myocardial contour, as it shows on a short-axis slice
+        if (b < 1) {
+          ringPath(z, ox, 0.72); ctx.fillStyle = rgba(C.ink3, 0.22 * (1 - b)); ctx.fill();
+        }
+        ctx.globalAlpha = 1;
+        if (b < 1) ring(z, rgba(C.accent, 1 - b * 0.4), rgba(C.accent, 0.45 * (1 - b)), lw * 1.6, ox);
+      });
+
+      // 2) one scan: implicit field fills the space between stacked slices
+      if (a > 0.6 && b < 1) {
+        var fa = clamp((a - 0.6) / 0.4) * (1 - b);
         for (var i = 0; i <= 22; i++) {
           var z = Z0 + (0.97 - Z0) * i / 22;
-          ring(z, rgba(C.ink2, 0.55 * fa), rgba(C.ink3, 0.18 * fa), lw * 0.8);
+          ring(z, rgba(C.ink2, 0.45 * fa), rgba(C.ink3, 0.15 * fa), lw * 0.8);
         }
         ctx.lineWidth = lw * 0.8;
         for (var m = 0; m < 16; m++) {
-          var th = m / 16 * TAU;
-          var front = Math.sin(th) > 0;
-          ctx.strokeStyle = rgba(front ? C.ink2 : C.ink3, (front ? 0.45 : 0.15) * fa);
+          var th = m / 16 * TAU, front = Math.sin(th) > 0;
+          ctx.strokeStyle = rgba(front ? C.ink2 : C.ink3, (front ? 0.4 : 0.12) * fa);
           ctx.beginPath();
           for (var s = 0; s <= 24; s++) {
             var q = pt(Z0 + (0.995 - Z0) * s / 24, th);
@@ -232,14 +291,14 @@
         }
       }
 
-      // surface
+      // 3) reconstructed 3D surface
       if (b > 0) {
         var quads = [], NR = 22;
         for (var ii = 0; ii < NR; ii++) {
           var z0 = Z0 + (0.995 - Z0) * ii / NR, z1 = Z0 + (0.995 - Z0) * (ii + 1) / NR;
           for (var jj = 0; jj < M; jj++) {
             var a0 = jj / M * TAU, a1 = (jj + 1) / M * TAU, am = (a0 + a1) / 2;
-            quads.push({ d: Math.sin(am), th: am, q: [pt(z0, a0), pt(z0, a1), pt(z1, a1), pt(z1, a0)], z: z0 });
+            quads.push({ d: Math.sin(am), th: am, z: z0, q: [pt(z0, a0), pt(z0, a1), pt(z1, a1), pt(z1, a0)] });
           }
         }
         quads.sort(function (u, v) { return u.d - v.d; });
@@ -253,93 +312,101 @@
           ctx.lineTo(o.q[2][0], o.q[2][1]); ctx.lineTo(o.q[3][0], o.q[3][1]); ctx.closePath();
           ctx.fill(); ctx.stroke();
         });
-        // open base: myocardial wall rim and the dark cavity inside it
-        function capPath(sc) {
-          var b0 = pt(Z0, 0), cxx = 0, cyy = 0, ps = [];
-          for (var c2 = 0; c2 < M; c2++) { var bp = pt(Z0, c2 / M * TAU); ps.push(bp); cxx += bp[0]; cyy += bp[1]; }
-          cxx /= M; cyy /= M;
-          ctx.beginPath();
-          ps.forEach(function (q, i) { var x = cxx + (q[0] - cxx) * sc, y = cyy + (q[1] - cyy) * sc; if (i) ctx.lineTo(x, y); else ctx.moveTo(x, y); });
-          ctx.closePath();
-        }
-        capPath(1); ctx.fillStyle = rgba(mix(C.accent, [255, 236, 225], 0.35), b); ctx.fill();
-        capPath(0.74); ctx.fillStyle = rgba(mix(C.accent, [24, 10, 6], 0.78), b); ctx.fill();
+        ringPath(Z0, 0, 1); ctx.fillStyle = rgba(mix(C.accent, [255, 236, 225], 0.35), b); ctx.fill();
+        ringPath(Z0, 0, 0.74); ctx.fillStyle = rgba(mix(C.accent, [24, 10, 6], 0.78), b); ctx.fill();
+        // the input contours, now lying on the surface
+        slices.forEach(function (z) { ring(z, 'rgba(255,240,232,' + (0.45 * b) + ')', null, lw * 1.3); });
       }
 
-      // contours (the input) stay on top
-      slices.forEach(function (z) {
-        ring(z, rgba(C.accent, 1 - b * 0.35), b < 1 ? rgba(C.accent, 0.35 * (1 - b)) : null, lw * 1.6);
-      });
-      var dotA = 1 - a;
-      if (dotA > 0.02) {
-        ctx.fillStyle = rgba(C.accent, dotA);
-        slices.forEach(function (z) {
-          for (var d = 0; d < 10; d++) {
-            var th2 = d / 10 * TAU + 0.3, q2 = pt(z, th2);
-            ctx.beginPath(); ctx.arc(q2[0], q2[1], Math.max(1.6, w / 260), 0, TAU); ctx.fill();
-          }
-        });
-      }
-
-      // annotations
-      var f = fs(w);
       mono(ctx, f); ctx.textAlign = 'left'; ctx.fillStyle = rgba(C.ink3);
-      var lab = p < 0.5 ? '6 short-axis contours' : p < 1.5 ? 'f(x) = signed distance' : 'surface  f(x) = 0';
-      ctx.fillText(lab, w * 0.05, h * 0.08 + f);
+      ctx.fillText(p < 0.5 ? 'short-axis MRI slices' : p < 1.5 ? 'stacked scan · implicit field' : 'reconstructed 3D surface', w * 0.04, h * 0.06 + f);
     }
   };
 
-  /* ═════════════ Fig 3 · reverse diffusion ═════════════ */
+  /* ═════════════ Fig 3 · class-conditional reverse diffusion ═════════════ */
+  var BIRDS = [
+    { name: 'northern cardinal', body: '#c4232b', belly: '#d6383c', head: '#c62a2f', wing: '#951c22', tail: '#a01d24', beak: '#f0892c', crest: true, mask: '#1a1414' },
+    { name: 'blue jay', body: '#5b86c4', belly: '#e8edf1', head: '#6690cc', wing: '#2c5fb0', tail: '#3a69b4', beak: '#262626', crest: true, necklace: true, face: '#eef2f5', bars: '#111111' },
+    { name: 'American goldfinch', body: '#f2c41c', belly: '#f6d84c', head: '#f2c41c', wing: '#1d1d1d', tail: '#262626', beak: '#eea36c', cap: true, bars: '#f4f4f4' }
+  ];
+  function paintBird(o, B) {
+    var g = o.createLinearGradient(0, 0, 0, 100);
+    g.addColorStop(0, '#bcd6e6'); g.addColorStop(1, '#e8eee0'); o.fillStyle = g; o.fillRect(0, 0, 100, 100);
+    [[12, 18, 16, '#9db88a'], [88, 14, 18, '#a9c294'], [86, 94, 20, '#8fae7c'], [6, 92, 14, '#a3bd8f']].forEach(function (c) {
+      o.globalAlpha = 0.55; o.fillStyle = c[3]; o.beginPath(); o.arc(c[0], c[1], c[2], 0, TAU); o.fill();
+    });
+    o.globalAlpha = 1;
+    o.strokeStyle = '#6b4a30'; o.lineCap = 'round'; o.lineWidth = 5;
+    o.beginPath(); o.moveTo(-2, 82); o.quadraticCurveTo(50, 74, 102, 78); o.stroke();
+    o.lineWidth = 2.5; o.beginPath(); o.moveTo(78, 77); o.lineTo(92, 66); o.stroke();
+    o.fillStyle = '#5f8f45';
+    [[93, 64, 6, 3, -0.6], [20, 78, 6, 3, 0.4]].forEach(function (l) { o.beginPath(); o.ellipse(l[0], l[1], l[2], l[3], l[4], 0, TAU); o.fill(); });
+    o.fillStyle = B.tail; o.beginPath(); o.moveTo(34, 62); o.lineTo(14, 86); o.lineTo(22, 89); o.lineTo(42, 68); o.closePath(); o.fill();
+    o.fillStyle = B.body; o.beginPath(); o.ellipse(50, 56, 20, 14, -0.55, 0, TAU); o.fill();
+    o.fillStyle = B.belly; o.beginPath(); o.ellipse(56, 62, 12, 9, -0.5, 0, TAU); o.fill();
+    o.fillStyle = B.wing; o.beginPath(); o.ellipse(44, 54, 15, 7.5, -0.62, 0, TAU); o.fill();
+    if (B.bars) { o.strokeStyle = B.bars; o.lineWidth = 1.4; o.beginPath(); o.moveTo(36, 57); o.lineTo(48, 49); o.moveTo(39, 61); o.lineTo(51, 53); o.stroke(); }
+    o.fillStyle = B.head; o.beginPath(); o.arc(66, 36, 11, 0, TAU); o.fill();
+    if (B.crest) { o.beginPath(); o.moveTo(58, 31); o.lineTo(55, 15); o.lineTo(70, 27); o.closePath(); o.fill(); }
+    if (B.face) { o.fillStyle = B.face; o.beginPath(); o.ellipse(70, 40, 6, 5, 0, 0, TAU); o.fill(); }
+    if (B.necklace) { o.strokeStyle = '#151515'; o.lineWidth = 1.6; o.beginPath(); o.arc(66, 38, 10, 0.3, 2.2); o.stroke(); }
+    if (B.mask) { o.fillStyle = B.mask; o.beginPath(); o.ellipse(73, 38, 5.5, 5, 0.2, 0, TAU); o.fill(); }
+    if (B.cap) { o.fillStyle = '#111111'; o.beginPath(); o.ellipse(68, 28, 7, 3.6, 0.2, 0, TAU); o.fill(); }
+    o.fillStyle = B.beak; o.beginPath(); o.moveTo(75, 33); o.lineTo(85, 37); o.lineTo(75, 41); o.closePath(); o.fill();
+    o.fillStyle = '#0d0d0d'; o.beginPath(); o.arc(69, 34, 1.7, 0, TAU); o.fill();
+    o.fillStyle = '#ffffff'; o.beginPath(); o.arc(69.5, 33.5, 0.5, 0, TAU); o.fill();
+    o.strokeStyle = '#4a3a30'; o.lineWidth = 1.4; o.beginPath(); o.moveTo(50, 68); o.lineTo(49, 76); o.moveTo(56, 67); o.lineTo(56, 76); o.stroke();
+  }
   var diffusion = {
     ambient: false,
     init: function () {
-      var N = 28, off = document.createElement('canvas');
-      off.width = off.height = N;
-      var o = off.getContext('2d');
-      o.scale(N / 100, N / 100);
-      o.fillStyle = '#000';
-      // small perched bird
-      o.beginPath(); o.ellipse(46, 54, 24, 15, -0.35, 0, TAU); o.fill();          // body
-      o.beginPath(); o.arc(68, 34, 11, 0, TAU); o.fill();                          // head
-      o.beginPath(); o.moveTo(77, 31); o.lineTo(92, 33); o.lineTo(77, 39); o.fill(); // beak
-      o.beginPath(); o.moveTo(28, 60); o.lineTo(6, 78); o.lineTo(14, 82); o.lineTo(36, 68); o.fill(); // tail
-      o.fillRect(40, 66, 4, 18); o.fillRect(50, 64, 4, 20);                        // legs
-      o.fillRect(18, 84, 70, 4);                                                   // branch
-      var d = o.getImageData(0, 0, N, N).data, x0 = [], eps = [], r = rng(11);
-      for (var i = 0; i < N * N; i++) { x0.push((d[i * 4 + 3] / 255) * 2 - 1); eps.push(gauss(r)); }
-      return { N: N, x0: x0, eps: eps };
+      var R = 64, r = rng(11), eps = new Float32Array(R * R * 3);
+      for (var i = 0; i < eps.length; i++) eps[i] = gauss(r);
+      var imgs = BIRDS.map(function (B) {
+        var c = document.createElement('canvas'); c.width = c.height = R;
+        var o = c.getContext('2d'); o.scale(R / 100, R / 100); paintBird(o, B);
+        var d = o.getImageData(0, 0, R, R).data, x = new Float32Array(R * R * 3);
+        for (var k = 0; k < R * R; k++) { x[k * 3] = d[k * 4] / 127.5 - 1; x[k * 3 + 1] = d[k * 4 + 1] / 127.5 - 1; x[k * 3 + 2] = d[k * 4 + 2] / 127.5 - 1; }
+        return x;
+      });
+      var buf = document.createElement('canvas'); buf.width = buf.height = R;
+      var bctx = buf.getContext('2d');
+      return { R: R, eps: eps, imgs: imgs, buf: buf, bctx: bctx, id: bctx.createImageData(R, R), cond: 0 };
     },
     draw: function (ctx, w, h, p, t, S) {
       var ts = [1000, 600, 250, 0];
       var i = Math.min(2, Math.floor(p)), tt = lerp(ts[i], ts[i + 1], clamp(p - i));
       var ab = Math.pow(Math.cos(((tt / 1000) + 0.008) / 1.008 * Math.PI / 2), 2);
       var sa = Math.sqrt(ab), sn = Math.sqrt(1 - ab);
-      var N = S.N, G = Math.min(w * 0.56, h * 0.8), cell = G / N;
-      var gx = w * 0.08, gy = (h - G) / 2;
-      var gap = cell > 6 ? 1 : 0.5;
-      for (var y = 0; y < N; y++) {
-        for (var x = 0; x < N; x++) {
-          var k = y * N + x;
-          var v = sa * S.x0[k] + sn * S.eps[k];
-          var b = clamp((v + 1) / 2);
-          ctx.fillStyle = rgba(mix(C.paper, C.ink, b));
-          ctx.fillRect(gx + x * cell, gy + y * cell, cell - gap, cell - gap);
-        }
+      var R = S.R, x0 = S.imgs[S.cond], d = S.id.data;
+      for (var k = 0; k < R * R; k++) {
+        for (var c = 0; c < 3; c++) d[k * 4 + c] = clamp((sa * x0[k * 3 + c] + sn * S.eps[k * 3 + c] + 1) * 127.5, 0, 255);
+        d[k * 4 + 3] = 255;
       }
-      // right-hand readout
-      var rx = gx + G + w * 0.06, f = fs(w);
+      S.bctx.putImageData(S.id, 0, 0);
+      var G = Math.min(w * 0.56, h * 0.84), gx = w * 0.07, gy = (h - G) / 2;
+      ctx.imageSmoothingEnabled = false;
+      ctx.drawImage(S.buf, gx, gy, G, G);
+      ctx.imageSmoothingEnabled = true;
+      ctx.strokeStyle = rgba(C.rule); ctx.lineWidth = 1; ctx.strokeRect(gx - 0.5, gy - 0.5, G + 1, G + 1);
+
+      var rx = gx + G + w * 0.06, f = fs(w), bw = w - rx - w * 0.05, bh = Math.max(4, h * 0.022);
       mono(ctx, f); ctx.textAlign = 'left'; ctx.fillStyle = rgba(C.ink3);
       ctx.fillText('timestep', rx, gy + f);
       mono(ctx, f * 2.4, 500); ctx.fillStyle = rgba(C.accent);
       ctx.fillText(String(Math.round(tt)), rx, gy + f * 4);
-      var bw = w - rx - w * 0.06, bh = Math.max(4, h * 0.022);
       function bar(label, val, y) {
         mono(ctx, f); ctx.fillStyle = rgba(C.ink3); ctx.fillText(label, rx, y);
         ctx.fillStyle = rgba(C.rule); ctx.fillRect(rx, y + f * 0.6, bw, bh);
         ctx.fillStyle = rgba(C.ink2); ctx.fillRect(rx, y + f * 0.6, bw * val, bh);
       }
-      bar('signal √ᾱ', sa, gy + G * 0.5);
-      bar('noise √(1−ᾱ)', sn, gy + G * 0.5 + f * 3.4);
+      bar('signal √ᾱ', sa, gy + G * 0.42);
+      bar('noise √(1−ᾱ)', sn, gy + G * 0.42 + f * 3.4);
+      mono(ctx, f); ctx.fillStyle = rgba(C.ink3); ctx.fillText('condition', rx, gy + G * 0.86);
+      mono(ctx, f, 500); ctx.fillStyle = rgba(C.ink);
+      var nm = BIRDS[S.cond].name, maxw = bw + w * 0.03;
+      if (ctx.measureText(nm).width > maxw) { var sp = nm.split(' '); ctx.fillText(sp[0], rx, gy + G * 0.86 + f * 1.5); ctx.fillText(sp.slice(1).join(' '), rx, gy + G * 0.86 + f * 2.8); }
+      else ctx.fillText(nm, rx, gy + G * 0.86 + f * 1.5);
     }
   };
 
@@ -446,9 +513,12 @@
     }
   };
 
-  /* ═════════════ Fig 5 · cyclone ═════════════ */
+  /* ═════════════ Fig 5 · a storm intensifying through the IMD scale ═════════════ */
+  var STAGES = ['D', 'DD', 'CS', 'SCS', 'VSCS', 'ESCS', 'SuCS'];
+  var KT = ['17–27 kt', '28–33 kt', '34–47 kt', '48–63 kt', '64–89 kt', '90–119 kt', '≥120 kt'];
   var cyclone = {
     ambient: true,
+    hold: 1.0,
     init: function () {
       var Nn = 32, grid = [], r = rng(5);
       for (var i = 0; i < Nn * Nn; i++) grid.push(r());
@@ -458,38 +528,56 @@
         var u = xf * xf * (3 - 2 * xf), v = yf * yf * (3 - 2 * yf);
         return lerp(lerp(g(xi, yi), g(xi + 1, yi), u), lerp(g(xi, yi + 1), g(xi + 1, yi + 1), u), v);
       }
-      var S = 256, tex = document.createElement('canvas');
-      tex.width = tex.height = S;
-      var o = tex.getContext('2d'), img = o.createImageData(S, S);
-      for (var y = 0; y < S; y++) {
-        for (var x = 0; x < S; x++) {
-          var dx = (x - S / 2) / (S / 2), dy = (y - S / 2) / (S / 2);
-          var rr = Math.sqrt(dx * dx + dy * dy), ph = Math.atan2(dy, dx);
-          var n = vn(x / 14, y / 14) * 0.6 + vn(x / 6, y / 6) * 0.4;
-          var arms = 0.5 + 0.5 * Math.cos(2 * ph + 6.5 * Math.log(rr + 0.06) + n * 3.2);
-          var v = Math.pow(arms, 1.6) * Math.exp(-rr * 2.1) * 1.5;
-          v += Math.exp(-Math.pow(rr / 0.2, 2)) * 0.75;
-          v *= 1 - 0.95 * Math.exp(-Math.pow(rr / 0.04, 2));
-          v *= 0.45 + 1.1 * n * n; v += Math.max(0, vn(x / 9 + 40, y / 9) - 0.62) * 1.4 * clamp((rr - 0.45) / 0.3);
-          v *= clamp((1 - rr) / 0.25);
-          var g = Math.round(clamp(v) * 245);
-          var k = (y * S + x) * 4;
-          img.data[k] = g; img.data[k + 1] = g; img.data[k + 2] = Math.min(255, g + 6); img.data[k + 3] = Math.round(clamp(v * 1.6) * 255);
+      var S = 200, half = S / 2, noise = new Float32Array(S * S);
+      for (var y = 0; y < S; y++) for (var x = 0; x < S; x++) noise[y * S + x] = vn(x / 12, y / 12) * 0.6 + vn(x / 5, y / 5) * 0.4;
+      var tex = [];
+      for (var lv = 0; lv < 7; lv++) {
+        var I = lv / 6, c = document.createElement('canvas');
+        c.width = c.height = S;
+        var o = c.getContext('2d'), img = o.createImageData(S, S);
+        var org = clamp(I * 1.5), k = 3 + 4.5 * I, cdoR = 0.05 + 0.17 * I;
+        var e = clamp((I - 0.55) / 0.3), eyeR = 0.02 + 0.025 * I;
+        for (y = 0; y < S; y++) {
+          for (x = 0; x < S; x++) {
+            var dx = (x - half) / half, dy = (y - half) / half, rr = Math.sqrt(dx * dx + dy * dy), ph = Math.atan2(dy, dx);
+            var n = noise[y * S + x];
+            var blobs = clamp((n - 0.42) * 2.6) * Math.exp(-rr * rr / 0.2);
+            var arms = 0.5 + 0.5 * Math.cos(2 * ph + k * Math.log(rr + 0.05) + n * (5 - 3.5 * I));
+            var bands = Math.pow(arms, 2.2 - 1.2 * I) * Math.exp(-rr * (3.4 - 1.4 * I)) * (0.3 + 1.0 * I);
+            var cdo = Math.exp(-Math.pow(rr / cdoR, 2)) * (0.15 + 0.85 * I);
+            var v = (1 - org) * blobs * 0.9 + org * bands + cdo;
+            if (e > 0) v = v * (1 - e * Math.exp(-Math.pow(rr / eyeR, 4))) + e * 0.4 * Math.exp(-Math.pow((rr - eyeR * 1.7) / 0.03, 2));
+            v *= 0.65 + 0.7 * n;
+            v *= clamp((1 - rr) / 0.3);
+            v = clamp(v);
+            var gr = v * 242, cold = clamp((v - 0.82) / 0.18) * I;
+            var q = (y * S + x) * 4;
+            img.data[q] = gr - 40 * cold; img.data[q + 1] = gr - 10 * cold; img.data[q + 2] = Math.min(255, gr + 8);
+            img.data[q + 3] = Math.round(clamp(v * 1.7) * 255);
+          }
         }
+        o.putImageData(img, 0, 0);
+        tex.push(c);
       }
-      o.putImageData(img, 0, 0);
-      return { tex: tex };
+      return { tex: tex, ang: 0, lastT: null };
     },
     draw: function (ctx, w, h, p, t, S) {
-      var a = seg(p, 0), b = seg(p, 1);
-      var px = w * 0.05, py = h * 0.07, pw = w * 0.62, ph = h * 0.86;
+      var I = p / 6, k = Math.min(5, Math.floor(p)), fr = clamp(p - k);
+      var px = w * 0.04, py = h * 0.06, pw = w * 0.66, ph = h * 0.88;
       var lw = Math.max(1, w / 420), f = fs(w);
+      if (S.lastT === null) S.lastT = t;
+      if (!reduce) S.ang -= (t - S.lastT) * (0.05 + 0.3 * I);
+      S.lastT = t;
+      function track(Iv) { return [px + pw * (0.66 - 0.18 * Iv), py + ph * (0.68 - 0.3 * Iv)]; }
+      var c0 = track(I), cx = c0[0], cy = c0[1], D = ph * (0.9 + 0.5 * I);
+
       ctx.save();
       ctx.beginPath(); ctx.rect(px, py, pw, ph); ctx.clip();
-      ctx.fillStyle = '#121416'; ctx.fillRect(px, py, pw, ph);
-      // faint background noise clouds via a second, larger, slower texture draw
-      var cx = px + pw * 0.54, cy = py + ph * 0.5, D = ph * 1.35;
-      ctx.save(); ctx.translate(cx, cy); ctx.rotate(reduce ? 0 : -t * 0.12); ctx.drawImage(S.tex, -D / 2, -D / 2, D, D); ctx.restore();
+      ctx.fillStyle = '#111316'; ctx.fillRect(px, py, pw, ph);
+      ctx.save(); ctx.translate(cx, cy); ctx.rotate(S.ang);
+      ctx.drawImage(S.tex[k], -D / 2, -D / 2, D, D);
+      if (fr > 0) { ctx.globalAlpha = fr; ctx.drawImage(S.tex[k + 1], -D / 2, -D / 2, D, D); ctx.globalAlpha = 1; }
+      ctx.restore();
       // graticule
       ctx.strokeStyle = 'rgba(255,255,255,0.1)'; ctx.lineWidth = 1;
       mono(ctx, f * 0.85); ctx.fillStyle = 'rgba(255,255,255,0.45)';
@@ -501,49 +589,41 @@
         ctx.fillText((84 + 2 * i) + '°E', gx + 3, py + ph - 5);
         ctx.fillText((20 - 2 * i) + '°N', px + 4, gy - 4);
       }
-      mono(ctx, f * 0.85); ctx.fillStyle = 'rgba(255,255,255,0.55)'; ctx.textAlign = 'right';
+      ctx.textAlign = 'right'; ctx.fillStyle = 'rgba(255,255,255,0.55)';
       ctx.fillText('IR 10.8 µm', px + pw - 6, py + f + 2);
-
-      // detection
-      if (a > 0) {
-        var bs = lerp(pw * 0.92, ph * 0.26, a), x0 = cx - bs / 2, y0 = cy - bs / 2, c = bs * 0.22;
-        var acc = rgba(C.accent, a);
-        ctx.strokeStyle = acc; ctx.lineWidth = lw * 1.6;
-        [[x0, y0, 1, 1], [x0 + bs, y0, -1, 1], [x0, y0 + bs, 1, -1], [x0 + bs, y0 + bs, -1, -1]].forEach(function (k) {
-          ctx.beginPath(); ctx.moveTo(k[0] + c * k[2], k[1]); ctx.lineTo(k[0], k[1]); ctx.lineTo(k[0], k[1] + c * k[3]); ctx.stroke();
-        });
-        ctx.lineWidth = lw;
-        ctx.beginPath(); ctx.moveTo(cx - 7, cy); ctx.lineTo(cx + 7, cy); ctx.moveTo(cx, cy - 7); ctx.lineTo(cx, cy + 7); ctx.stroke();
-        var lon = 84 + 8 * (cx - px) / pw, lat = 20 - 8 * (cy - py) / ph;
-        mono(ctx, f, 500); ctx.textAlign = 'left'; ctx.fillStyle = acc;
-        var lx = x0 + bs + 6, ly = y0 + f;
-        ctx.fillStyle = rgba([18, 20, 22], 0.7 * a);
-        var label = lat.toFixed(1) + '°N ' + lon.toFixed(1) + '°E';
-        var tw = ctx.measureText(label).width;
-        if (lx + tw > px + pw - 4) lx = x0 - tw - 6;
-        ctx.fillRect(lx - 3, ly - f, tw + 6, f * 1.4);
-        ctx.fillStyle = acc; ctx.fillText(label, lx, ly);
-      }
+      // past track
+      ctx.fillStyle = rgba(C.accent, 0.8);
+      for (var s = 0; s <= p + 1e-6; s += 0.5) { var q = track(s / 6); ctx.beginPath(); ctx.arc(q[0], q[1], Math.max(1.4, w / 300), 0, TAU); ctx.fill(); }
+      // detector box
+      var bs = ph * (0.24 + 0.08 * I), x0 = cx - bs / 2, y0 = cy - bs / 2, cl = bs * 0.22;
+      ctx.strokeStyle = rgba(C.accent); ctx.lineWidth = lw * 1.6;
+      [[x0, y0, 1, 1], [x0 + bs, y0, -1, 1], [x0, y0 + bs, 1, -1], [x0 + bs, y0 + bs, -1, -1]].forEach(function (c) {
+        ctx.beginPath(); ctx.moveTo(c[0] + cl * c[2], c[1]); ctx.lineTo(c[0], c[1]); ctx.lineTo(c[0], c[1] + cl * c[3]); ctx.stroke();
+      });
+      ctx.lineWidth = lw;
+      ctx.beginPath(); ctx.moveTo(cx - 6, cy); ctx.lineTo(cx + 6, cy); ctx.moveTo(cx, cy - 6); ctx.lineTo(cx, cy + 6); ctx.stroke();
+      var cur = Math.round(p);
+      var lon = 84 + 8 * (cx - px) / pw, lat = 20 - 8 * (cy - py) / ph;
+      var l1 = STAGES[cur] + ' · ' + KT[cur], l2 = lat.toFixed(1) + '°N ' + lon.toFixed(1) + '°E';
+      mono(ctx, f, 500); ctx.textAlign = 'left';
+      var tw = Math.max(ctx.measureText(l1).width, ctx.measureText(l2).width), lx = x0 + bs + 6, ly = y0 + f;
+      if (lx + tw > px + pw - 4) lx = x0 - tw - 8;
+      ctx.fillStyle = 'rgba(17,19,22,0.75)'; ctx.fillRect(lx - 4, ly - f * 1.05, tw + 8, f * 2.75);
+      ctx.fillStyle = rgba(C.accent); ctx.fillText(l1, lx, ly);
+      mono(ctx, f * 0.9); ctx.fillStyle = 'rgba(255,255,255,0.75)'; ctx.fillText(l2, lx, ly + f * 1.35);
       ctx.restore();
 
       // intensity ladder
-      var cls = ['D', 'DD', 'CS', 'SCS', 'VSCS', 'ESCS', 'SuCS'];
-      var lx2 = px + pw + w * 0.05, top = py + f * 2.6, rowH = (ph - f * 2.6) / cls.length, sq = Math.min(rowH * 0.5, 12);
-      var lad = 0.35 + 0.65 * b;
+      var lx2 = px + pw + w * 0.04, top = py + f * 2.6, rowH = (ph - f * 2.6) / STAGES.length, sq = Math.min(rowH * 0.5, 12);
       mono(ctx, f); ctx.textAlign = 'left'; ctx.fillStyle = rgba(C.ink3);
-      ctx.fillText('intensity', lx2, py + f);
-      var level = b * 5;
-      for (var r2 = 0; r2 < cls.length; r2++) {
-        var idx = cls.length - 1 - r2;
-        var y = top + r2 * rowH + rowH / 2;
-        var on = clamp(level - idx);
-        var isHit = idx === 4 && b > 0.98;
-        ctx.strokeStyle = rgba(C.ink3, lad); ctx.lineWidth = lw;
-        ctx.strokeRect(lx2, y - sq / 2, sq, sq);
-        if (on > 0) { ctx.fillStyle = rgba(C.accent, on * (idx === 4 ? 1 : 0.45)); ctx.fillRect(lx2, y - sq / 2, sq, sq); }
-        mono(ctx, f, isHit ? 500 : 400);
-        ctx.fillStyle = rgba(isHit ? C.ink : C.ink3, isHit ? 1 : lad);
-        ctx.fillText(cls[idx], lx2 + sq + 8, y + f * 0.35);
+      ctx.fillText('IMD class', lx2, py + f);
+      for (var r2 = 0; r2 < STAGES.length; r2++) {
+        var idx = STAGES.length - 1 - r2, y = top + r2 * rowH + rowH / 2;
+        var on = clamp(p + 1 - idx), isCur = idx === cur;
+        ctx.strokeStyle = rgba(C.ink3); ctx.lineWidth = lw; ctx.strokeRect(lx2, y - sq / 2, sq, sq);
+        if (on > 0) { ctx.fillStyle = rgba(C.accent, on * (isCur ? 1 : 0.4)); ctx.fillRect(lx2, y - sq / 2, sq, sq); }
+        mono(ctx, f, isCur ? 500 : 400); ctx.fillStyle = rgba(isCur ? C.ink : C.ink3);
+        ctx.fillText(STAGES[idx], lx2 + sq + 8, y + f * 0.35);
       }
     }
   };
@@ -567,6 +647,15 @@
     this.p = this.target = reduce ? this.n - 1 : 0;
     this.buttons.forEach(function (btn, i) {
       btn.addEventListener('click', function () { self.go(i, true); });
+    });
+    this.hold_s = def.hold || HOLD;
+    this.conds = Array.prototype.slice.call(el.querySelectorAll('.fig-conds button'));
+    this.conds.forEach(function (btn, i) {
+      btn.addEventListener('click', function () {
+        self.state.cond = i;
+        self.conds.forEach(function (b, j) { b.setAttribute('aria-pressed', j === i ? 'true' : 'false'); });
+        if (reduce) self.render(); else self.replay();
+      });
     });
     this.select(this.target);
   }
@@ -609,7 +698,7 @@
       this.p = Math.abs(d) <= v ? this.target : this.p + Math.sign(d) * v;
     } else if (this.auto) {
       this.hold += dt;
-      if (this.hold > HOLD) {
+      if (this.hold > this.hold_s) {
         if (this.target < this.n - 1) { this.select(this.target + 1); this.hold = 0; }
         else this.auto = false;
       }
@@ -620,9 +709,13 @@
   };
 
   function loop(now) {
-    var dt = Math.min(0.05, (now - last) / 1000); last = now;
+    var dt = clamp((now - last) / 1000, 0, 0.05); last = now;
     var any = false;
-    figs.forEach(function (f) { if (f.visible && f.tick(dt)) any = true; });
+    figs.forEach(function (f) {
+      if (!f.visible || f.broken) return;
+      try { if (f.tick(dt)) any = true; }
+      catch (err) { f.broken = true; if (window.console) console.error(err); }
+    });
     if (any && !reduce) requestAnimationFrame(loop); else running = false;
   }
   function wake() {
@@ -647,7 +740,7 @@
         var f = figs.filter(function (x) { return x.el === e.target; })[0];
         if (!f) return;
         f.visible = e.isIntersecting;
-        if (f.visible && !f.played && !reduce) { f.played = true; f.auto = true; f.hold = HOLD * 0.5; }
+        if (f.visible && !f.played && !reduce) { f.played = true; f.auto = true; f.hold = f.hold_s * 0.5; }
         if (f.visible) wake();
       });
     }, { threshold: 0.35 });

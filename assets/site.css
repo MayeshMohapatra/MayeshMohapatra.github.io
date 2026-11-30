@@ -176,6 +176,11 @@ a:hover { color: var(--accent-ink); text-decoration-color: currentColor; }
   content: ""; position: absolute; left: 0; right: 0; bottom: -1px; height: 2px; background: var(--accent);
 }
 .fig-steps button.done { color: var(--ink-2); }
+.fig-conds { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 14px; margin-top: 10px; font-family: var(--mono); font-size: 12px; }
+.fig-conds span { color: var(--ink-3); margin-right: 2px; }
+.fig-conds button { font: inherit; background: none; border: 0; padding: 2px 0; color: var(--ink-2); cursor: pointer; text-decoration: underline; text-decoration-color: var(--rule); text-underline-offset: 4px; }
+.fig-conds button:hover { color: var(--ink); }
+.fig-conds button[aria-pressed="true"] { color: var(--accent-ink); text-decoration-color: currentColor; }
 .fig-desc { font-family: var(--sans); font-size: 14.5px; line-height: 1.5; color: var(--ink); min-height: 3em; margin-top: 12px; }
 .fig figcaption { font-family: var(--sans); font-size: 12.5px; color: var(--ink-3); margin-top: 8px; }
 .fig figcaption span { font-weight: 600; color: var(--ink-2); margin-right: 4px; }

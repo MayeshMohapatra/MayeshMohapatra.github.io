@@ -103,7 +103,16 @@ a:hover { color: var(--accent-ink); text-decoration-color: currentColor; }
   letter-spacing: -0.005em;
   margin-bottom: 28px;
 }
+.intro-grid { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 56px; align-items: start; }
 .intro-body { max-width: 38em; color: var(--ink-2); }
+.hero-fig { position: static; margin-top: 6px; }
+.hero-fig .fig-stage { background: transparent; border: 0; border-top: 1px solid var(--ink); border-bottom: 1px solid var(--rule); }
+.hero-cap { display: flex; justify-content: space-between; gap: 12px; font-family: var(--mono); font-size: 12px; color: var(--ink-3); margin-top: 10px; }
+.hero-cap a { color: var(--ink-2); text-decoration-color: var(--rule); text-underline-offset: 4px; }
+.hero-cap a:hover { color: var(--accent-ink); }
+.hero-dots { display: inline-flex; gap: 6px; align-items: center; }
+.hero-dots i { width: 6px; height: 6px; border-radius: 50%; background: var(--rule); transition: background .3s; }
+.hero-dots i.on { background: var(--accent); }
 .intro-body p + p { margin-top: 16px; }
 .status { font-family: var(--sans); font-size: 15px; color: var(--ink); display: flex; gap: 10px; align-items: baseline; }
 .status .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--accent); flex: none; transform: translateY(-1px); }
@@ -185,6 +194,25 @@ a:hover { color: var(--accent-ink); text-decoration-color: currentColor; }
 .fig figcaption { font-family: var(--sans); font-size: 12.5px; color: var(--ink-3); margin-top: 8px; }
 .fig figcaption span { font-weight: 600; color: var(--ink-2); margin-right: 4px; }
 
+/* research cards */
+.minis { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 40px; padding-top: 48px; border-top: 1px solid var(--rule); }
+.mini { min-width: 0; display: flex; flex-direction: column; }
+.mini h3 { font-weight: 500; font-size: 21px; line-height: 1.3; margin-bottom: 8px; }
+.mini .eyebrow { margin-bottom: 10px; }
+.mini-sum { font-size: 16px; line-height: 1.55; color: var(--ink-2); margin-bottom: 18px; }
+.mini .fig { position: static; margin-top: auto; }
+.mini .fig-steps button { padding-right: 0; margin-right: 10px; font-size: 11.5px; }
+.mini .fig-desc { font-size: 13.5px; min-height: 4.5em; }
+.more { margin-top: 14px; border-top: 1px solid var(--rule); }
+.more > summary { list-style: none; cursor: pointer; padding: 12px 0 4px; font-family: var(--sans); font-size: 14px; font-weight: 500; color: var(--ink-2); display: flex; justify-content: space-between; }
+.more > summary::-webkit-details-marker { display: none; }
+.more > summary::after { content: "+"; font-family: var(--mono); color: var(--ink-3); transition: transform .2s; }
+.more[open] > summary::after { transform: rotate(45deg); }
+.more > summary:hover { color: var(--accent-ink); }
+.more .did { margin-top: 6px; font-size: 15px; }
+.more .meta { margin-top: 16px; font-size: 13px; }
+.more .meta > div { grid-template-columns: 72px 1fr; }
+
 /* ───────── experience ───────── */
 .roles { border-top: 1px solid var(--ink); }
 .role { border-bottom: 1px solid var(--rule); }
@@ -248,8 +276,11 @@ a:hover { color: var(--accent-ink); text-decoration-color: currentColor; }
 .kit dd { color: var(--ink); }
 
 /* ───────── contact ───────── */
+.contact-grid { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 64px; align-items: start; }
+.contact .kit-more { margin-top: 24px; }
+.contact .kit { margin-top: 10px; font-size: 14px; }
 .contact h2 { font-weight: 400; font-size: 36px; letter-spacing: -0.015em; margin-bottom: 18px; }
-.contact > .wrap > p { max-width: 36em; color: var(--ink-2); }
+.contact-grid > div > p:not(.contact-mail) { max-width: 36em; color: var(--ink-2); }
 .contact-mail { margin-top: 24px; font-size: clamp(24px, 3vw, 32px); }
 .contact-mail a { text-decoration-color: var(--accent); }
 
@@ -263,6 +294,11 @@ a:hover { color: var(--accent-ink); text-decoration-color: currentColor; }
   .facts-strip > div:nth-child(3) { padding-left: 0; border-left: 0; }
   .bg-grid { grid-template-columns: 1fr; gap: 40px; }
   .projects { grid-template-columns: 1fr; }
+  .intro-grid { grid-template-columns: 1fr; gap: 36px; }
+  .hero-fig { max-width: 560px; }
+  .minis { grid-template-columns: 1fr; gap: 56px; }
+  .mini .fig { max-width: 560px; }
+  .contact-grid { grid-template-columns: 1fr; gap: 48px; }
 }
 @media (max-width: 640px) {
   :root { --gutter: 20px; }

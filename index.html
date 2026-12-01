@@ -48,18 +48,26 @@
 <!-- ───────── intro ───────── -->
 <section class="intro wrap">
   <h1>Mayesh Mohapatra</h1>
-  <p class="lede">I build computer vision systems that recover structure from sparse, noisy observations, and AI agents that help scientists put them to use.</p>
-  <div class="intro-body">
-    <p>I'm an M.S. Computer Science student at Texas A&amp;M, graduating in May 2027. With Prof. Cheng Zhang I research computer vision and agentic AI for biodiversity science, along with diffusion models and 3D human reconstruction. With Prof. Reza Avazmohammadi I reconstruct 3D cardiac geometry from routine MRI. Before grad school I spent two years at IISc and ISRO building cyclone detection on satellite imagery that is now used for near-real-time monitoring.</p>
-    <p class="status"><span class="dot" aria-hidden="true"></span>Looking for full-time roles in AI research, applied AI and ML engineering, starting mid-2027.</p>
+  <div class="intro-grid">
+    <div class="intro-text">
+    <p class="lede">I build computer vision systems that recover structure from sparse, noisy observations, and AI agents that help scientists put them to use.</p>
+    <div class="intro-body">
+      <p>I'm an M.S. Computer Science student at Texas A&amp;M, graduating in May 2027. With Prof. Cheng Zhang I research computer vision and agentic AI for biodiversity science, along with diffusion models and 3D human reconstruction. With Prof. Reza Avazmohammadi I reconstruct 3D cardiac geometry from routine MRI. Before grad school I spent two years at IISc and ISRO building cyclone detection on satellite imagery that is now used for near-real-time monitoring.</p>
+      <p class="status"><span class="dot" aria-hidden="true"></span>Looking for full-time roles in AI research, applied AI and ML engineering, starting mid-2027.</p>
+    </div>
+    <ul class="links">
+      <li><a href="mailto:mayesh@tamu.edu">Email</a></li>
+      <li><a href="Mohapatra_Mayesh.pdf" target="_blank" rel="noopener">CV</a></li>
+      <li><a href="https://scholar.google.com/citations?user=2IRfuAcAAAAJ&amp;hl=en" target="_blank" rel="noopener">Scholar</a></li>
+      <li><a href="https://github.com/MayeshMohapatra" target="_blank" rel="noopener">GitHub</a></li>
+      <li><a href="https://www.linkedin.com/in/mayesh-mohapatra/" target="_blank" rel="noopener">LinkedIn</a></li>
+    </ul>
+    </div>
+    <figure class="fig hero-fig" data-fig="montage" aria-label="Animated sketches of the five research threads">
+      <div class="fig-stage"><canvas aria-hidden="true"></canvas></div>
+      <figcaption class="hero-cap"><a href="#research">Research figures</a></figcaption>
+    </figure>
   </div>
-  <ul class="links">
-    <li><a href="mailto:mayesh@tamu.edu">Email</a></li>
-    <li><a href="Mohapatra_Mayesh.pdf" target="_blank" rel="noopener">CV</a></li>
-    <li><a href="https://scholar.google.com/citations?user=2IRfuAcAAAAJ&amp;hl=en" target="_blank" rel="noopener">Scholar</a></li>
-    <li><a href="https://github.com/MayeshMohapatra" target="_blank" rel="noopener">GitHub</a></li>
-    <li><a href="https://www.linkedin.com/in/mayesh-mohapatra/" target="_blank" rel="noopener">LinkedIn</a></li>
-  </ul>
 
   <dl class="facts-strip">
     <div><dt>Annals of Biomedical Engineering</dt><dd>Accepted paper on 3D cardiac shape from MRI</dd></div>
@@ -74,7 +82,7 @@
   <div class="wrap">
     <header class="block-head">
       <h2>Research</h2>
-      <p>Five threads, each with a small figure. Click through the steps, or let them play.</p>
+      <p>Five threads. Click through a figure&rsquo;s steps, or let it play.</p>
     </header>
 
     <!-- 1. agentic -->
@@ -135,23 +143,12 @@
       </figure>
     </article>
 
-    <!-- 3. generative -->
-    <article class="case" id="r-diffusion">
-      <div class="case-text">
+    <div class="minis">
+      <article class="mini" id="r-diffusion">
         <p class="eyebrow">03 · Generative modeling · Feb 2026 – now</p>
         <h3>Controllable diffusion for fine-grained images</h3>
-        <p>Classifier-free guidance pushes a sample toward its class with a single knob. That is coarse when classes are fine-grained, like two warblers that differ in a wing bar. I work on guidance and conditioning that follow how classes and traits are actually organized.</p>
-        <ul class="did">
-          <li>Co-developing Hierarchically Decomposed Guidance (HDG), which splits classifier-free guidance into hierarchical components for fine-grained conditional generation; built the evaluation suite and bootstrap-CI ablations against standard CFG.</li>
-          <li>Leading side-information-conditioned diffusion for ecological imagery: conditioning on environmental, remote-sensing and biological covariates so generated bird and plant specimens reflect trait-level morphology.</li>
-          <li>Curated a 2.06M-image, 500-species dataset from a 10M-image iNaturalist and eBird pool with Grounding DINO and SAM, joining 41 environmental and biological metadata fields per image.</li>
-        </ul>
-        <dl class="meta">
-          <div><dt>With</dt><dd>Prof. Cheng Zhang, Texas A&amp;M</dd></div>
-          <div><dt>Status</dt><dd>HDG manuscript in progress</dd></div>
-        </dl>
-      </div>
-      <figure class="fig" data-fig="diffusion">
+        <p class="mini-sum">Guidance and conditioning for fine-grained classes, like two warblers that differ only in a wing bar, built around how classes and traits are actually organized.</p>
+        <figure class="fig" data-fig="diffusion">
         <div class="fig-stage"><canvas aria-hidden="true"></canvas></div>
         <div class="fig-steps" role="group" aria-label="Figure steps">
           <button type="button" data-desc="Sampling starts from pure Gaussian noise.">t = 1000</button>
@@ -167,27 +164,25 @@
         </div>
         <p class="fig-desc" aria-live="polite"></p>
         <figcaption><span>Fig. 3</span> Class-conditional reverse diffusion on a 64 × 64 image, x<sub>t</sub> = √ᾱ<sub>t</sub> x<sub>0</sub> + √(1 − ᾱ<sub>t</sub>) ε. Illustration.</figcaption>
-      </figure>
-    </article>
+        </figure>
+        <details class="more">
+          <summary>What I did</summary>
+          <ul class="did">
+            <li>Co-developing Hierarchically Decomposed Guidance (HDG), which splits classifier-free guidance into hierarchical components for fine-grained conditional generation; built the evaluation suite and bootstrap-CI ablations against standard CFG.</li>
+            <li>Leading side-information-conditioned diffusion for ecological imagery: conditioning on environmental, remote-sensing and biological covariates so generated bird and plant specimens reflect trait-level morphology.</li>
+          </ul>
+          <dl class="meta">
+            <div><dt>With</dt><dd>Prof. Cheng Zhang, Texas A&amp;M</dd></div>
+            <div><dt>Status</dt><dd>HDG manuscript in progress</dd></div>
+          </dl>
+        </details>
+      </article>
 
-    <!-- 4. 3D humans -->
-    <article class="case" id="r-humans">
-      <div class="case-text">
+      <article class="mini" id="r-humans">
         <p class="eyebrow">04 · 3D vision · Aug 2025 – now</p>
         <h3>Animatable 3D humans from one camera</h3>
-        <p>Avatars reconstructed from a single video look right in the poses they were trained on and fall apart in new ones. Pose4DGS adds two training-only modules to 4D Gaussian Splatting so avatars hold up in unseen poses, with no extra cost at render time.</p>
-        <ul class="did">
-          <li>Improved unseen-pose generalization of monocular 4D Gaussian Splatting avatars with SMPL pose-space augmentation and DINOv2 (ViT-B/14) feature supervision.</li>
-          <li>Led a three-person team; on a three-tier novel-pose protocol (ZJU-MoCap, PeopleSnapshot), gains grew with difficulty to +0.8 dB PSNR, 8% lower LPIPS and +0.018 SSIM.</li>
-          <li>Built a monocular 3D athlete-reconstruction pipeline from single-view RGB video (Human3R, VGGT, DeepLabv3), cutting end-to-end latency 40% with mixed-precision CUDA and INT8 quantization.</li>
-          <li>Extracted biomechanical metrics (jump height, center-of-mass velocity, take-off angle) across 3+ disciplines by fusing 3D pose with physics-based motion analysis.</li>
-        </ul>
-        <dl class="meta">
-          <div><dt>Pose4DGS</dt><dd>Jan – May 2026, team project</dd></div>
-          <div><dt>Athletes</dt><dd>Ongoing, with Prof. Cheng Zhang</dd></div>
-        </dl>
-      </div>
-      <figure class="fig" data-fig="splat">
+        <p class="mini-sum">Pose4DGS adds two training-only modules to 4D Gaussian Splatting so avatars from a single video hold up in poses they never saw, at no extra render cost.</p>
+        <figure class="fig" data-fig="splat">
         <div class="fig-stage"><canvas aria-hidden="true"></canvas></div>
         <div class="fig-steps" role="group" aria-label="Figure steps">
           <button type="button" data-desc="An SMPL body model gives a posed skeleton.">Skeleton</button>
@@ -197,26 +192,27 @@
         </div>
         <p class="fig-desc" aria-live="polite"></p>
         <figcaption><span>Fig. 4</span> A pose-driven Gaussian avatar, flattened to 2D. Illustration.</figcaption>
-      </figure>
-    </article>
+        </figure>
+        <details class="more">
+          <summary>What I did</summary>
+          <ul class="did">
+            <li>Improved unseen-pose generalization of monocular 4D Gaussian Splatting avatars with SMPL pose-space augmentation and DINOv2 (ViT-B/14) feature supervision.</li>
+            <li>Led a three-person team; on a three-tier novel-pose protocol (ZJU-MoCap, PeopleSnapshot), gains grew with difficulty to +0.8 dB PSNR, 8% lower LPIPS and +0.018 SSIM.</li>
+            <li>Built a monocular 3D athlete-reconstruction pipeline from single-view RGB video (Human3R, VGGT, DeepLabv3), cutting end-to-end latency 40% with mixed-precision CUDA and INT8 quantization.</li>
+            <li>Extracted biomechanical metrics (jump height, center-of-mass velocity, take-off angle) across 3+ disciplines by fusing 3D pose with physics-based motion analysis.</li>
+          </ul>
+          <dl class="meta">
+            <div><dt>Pose4DGS</dt><dd>Jan – May 2026, team project</dd></div>
+            <div><dt>Athletes</dt><dd>Ongoing, with Prof. Cheng Zhang</dd></div>
+          </dl>
+        </details>
+      </article>
 
-    <!-- 5. cyclones -->
-    <article class="case" id="r-cyclone">
-      <div class="case-text">
+      <article class="mini" id="r-cyclone">
         <p class="eyebrow">05 · Remote sensing · May 2023 – May 2025</p>
         <h3>Cyclone detection on satellite infrared</h3>
-        <p>At IISc and ISRO I replaced a 3–4 hour numerical solver with a two-stage model that finds a cyclone's center and estimates its intensity from INSAT-3D infrared imagery in under 10 ms. It is now used for near-real-time cyclone monitoring.</p>
-        <ul class="did">
-          <li>Benchmarked YOLOv8, SSD, Faster R-CNN and RetinaNet on ~14,000 annotated IR frames (2013–2023) across 5 seeds; YOLOv8 reached 0.989 precision and a lat/long MSE of 0.314° / 0.366°.</li>
-          <li>Applied self-supervised pretraining on unlabeled observations to reduce the need for annotation.</li>
-          <li>Built a GDAL/Rasterio pipeline over 100 GB/day of HDF5 multispectral imagery that produced the annotated frames and raised training throughput 30%; tracked 200+ experiments with W&amp;B and Docker.</li>
-        </ul>
-        <dl class="meta">
-          <div><dt>Published</dt><dd>IEEE IGARSS 2025 · ISRO-IISc Space Science Symposium 2024</dd></div>
-          <div><dt>Project</dt><dd><a href="https://www.vistalabiisc.com/research/cyc" target="_blank" rel="noopener">VISTA Lab, IISc</a></dd></div>
-        </dl>
-      </div>
-      <figure class="fig" data-fig="cyclone">
+        <p class="mini-sum">At IISc and ISRO I replaced a 3&ndash;4 hour numerical solver with a model that finds a cyclone&rsquo;s center and intensity on INSAT-3D infrared imagery in under 10 ms. It is now used for near-real-time monitoring.</p>
+        <figure class="fig" data-fig="cyclone">
         <div class="fig-stage"><canvas aria-hidden="true"></canvas></div>
         <div class="fig-steps" role="group" aria-label="Figure steps">
           <button type="button" data-desc="Depression, 17–27 kt: a loose cluster of thunderstorms with no clear center yet. Stage one still has to find one.">D</button>
@@ -229,8 +225,21 @@
         </div>
         <p class="fig-desc" aria-live="polite"></p>
         <figcaption><span>Fig. 5</span> One synthetic storm intensifying through the IMD scale while the detector tracks its center and class. Illustration, not real imagery.</figcaption>
-      </figure>
-    </article>
+        </figure>
+        <details class="more">
+          <summary>What I did</summary>
+          <ul class="did">
+            <li>Benchmarked YOLOv8, SSD, Faster R-CNN and RetinaNet on ~14,000 annotated IR frames (2013–2023) across 5 seeds; YOLOv8 reached 0.989 precision and a lat/long MSE of 0.314° / 0.366°.</li>
+            <li>Applied self-supervised pretraining on unlabeled observations to reduce the need for annotation.</li>
+            <li>Built a GDAL/Rasterio pipeline over 100 GB/day of HDF5 multispectral imagery that produced the annotated frames and raised training throughput 30%; tracked 200+ experiments with W&amp;B and Docker.</li>
+          </ul>
+          <dl class="meta">
+            <div><dt>Published</dt><dd>IEEE IGARSS 2025 · ISRO-IISc Space Science Symposium 2024</dd></div>
+            <div><dt>Project</dt><dd><a href="https://www.vistalabiisc.com/research/cyc" target="_blank" rel="noopener">VISTA Lab, IISc</a></dd></div>
+          </dl>
+        </details>
+      </article>
+    </div>
   </div>
 </section>
 
@@ -315,7 +324,7 @@
   <div class="wrap">
     <header class="block-head">
       <h2>Projects</h2>
-      <p>Smaller builds, mostly to understand something properly.</p>
+      <p>Builds outside the lab, in ML and in systems.</p>
     </header>
 
     <div class="projects">
@@ -328,9 +337,30 @@
 
       <article class="project">
         <p class="project-when">2026</p>
+        <h3>RaftKV: replicated key-value store</h3>
+        <p>A distributed key-value store with an LSM-tree storage engine, write-ahead logging, MVCC snapshot isolation and Raft consensus. It sustained 180K ops/s on a 5-node AWS cluster at p99 under 4 ms, and Jepsen-style fault injection (partitions, crashes, clock skew) checked linearizability.</p>
+        <p class="stack">C++ · Raft · gRPC · RocksDB · AWS</p>
+      </article>
+
+      <article class="project">
+        <p class="project-when">2026</p>
         <h3>Diffusion model from scratch</h3>
         <p>DDPM forward and reverse processes plus classifier-free guidance, written from first principles with no Diffusers or pretrained parts, on MNIST and CIFAR-10. A sweep over guidance scale traced the fidelity–diversity trade-off; the best scale improved FID 18% over the unguided model.</p>
         <p class="stack">PyTorch · DDPM · CFG</p>
+      </article>
+
+      <article class="project">
+        <p class="project-when">2026</p>
+        <h3>CollabCanvas: real-time design editor</h3>
+        <p>A multiplayer design editor with CRDT-based conflict resolution over WebSockets: 50 concurrent editors at under 50 ms sync latency, with LLM-assisted layout suggestions. Deployed on AWS (ECS, CloudFront) with Terraform, with 90% test coverage across Jest and Playwright.</p>
+        <p class="stack">TypeScript · React · Node.js · WebSockets · AWS</p>
+      </article>
+
+      <article class="project">
+        <p class="project-when">2026</p>
+        <h3>High-throughput model-serving platform</h3>
+        <p>A horizontally scalable inference platform with a Spring Boot gateway, Redis caching and Kubernetes autoscaling, load-tested to 2,500 req/s at p99 under 120 ms.</p>
+        <p class="stack">Java · Spring Boot · Redis · Kubernetes</p>
       </article>
 
       <article class="project">
@@ -391,25 +421,31 @@
   </div>
 </section>
 
-<!-- ───────── background ───────── -->
-<section id="background" class="block">
-  <div class="wrap">
-    <header class="block-head">
-      <h2>Background</h2>
-    </header>
-    <div class="bg-grid">
-      <div>
-        <h3 class="small-head">Education</h3>
-        <div class="edu">
-          <p class="edu-line"><b>M.S. Computer Science</b>, Texas A&amp;M University <span class="edu-meta">2025 – 2027 · GPA 4.0</span></p>
-          <p class="edu-note">Deep Learning, Computer Vision and Robotic Perception, ML for 3D Vision and Graphics, Generative AI for CV, Deep Reinforcement Learning, Advanced CV</p>
-        </div>
-        <div class="edu">
-          <p class="edu-line"><b>B.Tech. (Honors) Computer Science</b>, Honors in AI, Bennett University <span class="edu-meta">2023 · GPA 3.8</span></p>
-        </div>
+<!-- ───────── contact + background ───────── -->
+<section id="contact" class="block contact">
+  <div class="wrap contact-grid">
+    <div>
+      <h2>Get in touch</h2>
+      <p>I graduate in May 2027 and I'm looking for a full-time role in AI research, applied AI or ML engineering. If your team works on vision, generative models or AI for science, I'd be glad to talk.</p>
+      <p class="contact-mail"><a href="mailto:mayesh@tamu.edu">mayesh@tamu.edu</a></p>
+      <ul class="links">
+        <li><a href="Mohapatra_Mayesh.pdf" target="_blank" rel="noopener">CV</a></li>
+        <li><a href="https://scholar.google.com/citations?user=2IRfuAcAAAAJ&amp;hl=en" target="_blank" rel="noopener">Scholar</a></li>
+        <li><a href="https://github.com/MayeshMohapatra" target="_blank" rel="noopener">GitHub</a></li>
+        <li><a href="https://www.linkedin.com/in/mayesh-mohapatra/" target="_blank" rel="noopener">LinkedIn</a></li>
+      </ul>
+    </div>
+    <div id="background">
+      <h3 class="small-head">Education</h3>
+      <div class="edu">
+        <p class="edu-line"><b>M.S. Computer Science</b>, Texas A&amp;M University <span class="edu-meta">2025 – 2027 · GPA 4.0</span></p>
+        <p class="edu-note">Deep Learning, Computer Vision and Robotic Perception, ML for 3D Vision and Graphics, Generative AI for CV, Deep Reinforcement Learning, Advanced CV</p>
       </div>
-      <div>
-        <h3 class="small-head">Toolkit</h3>
+      <div class="edu">
+        <p class="edu-line"><b>B.Tech. (Honors) Computer Science</b>, Honors in AI, Bennett University <span class="edu-meta">2023 · GPA 3.8</span></p>
+      </div>
+      <details class="more kit-more">
+        <summary>Toolkit</summary>
         <dl class="kit">
           <div><dt>Vision</dt><dd>PyTorch, ViTs and foundation models (DINOv2, SAM, Grounding DINO), detection (YOLOv8, Faster R-CNN), self-supervised learning</dd></div>
           <div><dt>Generative</dt><dd>Diffusion Transformers, DDPM, flow matching, classifier-free guidance, Diffusers, GANs</dd></div>
@@ -419,23 +455,8 @@
           <div><dt>Deploy</dt><dd>INT8 quantization, mixed precision, FastAPI, Docker, Redis, Kubernetes, AWS</dd></div>
           <div><dt>Languages</dt><dd>Python, C++, CUDA, SQL, Java</dd></div>
         </dl>
-      </div>
+      </details>
     </div>
-  </div>
-</section>
-
-<!-- ───────── contact ───────── -->
-<section id="contact" class="block contact">
-  <div class="wrap">
-    <h2>Get in touch</h2>
-    <p>I graduate in May 2027 and I'm looking for a full-time role in AI research, applied AI or ML engineering. If your team works on vision, generative models or AI for science, I'd be glad to talk. Email is the best way to reach me.</p>
-    <p class="contact-mail"><a href="mailto:mayesh@tamu.edu">mayesh@tamu.edu</a></p>
-    <ul class="links">
-      <li><a href="Mohapatra_Mayesh.pdf" target="_blank" rel="noopener">CV</a></li>
-      <li><a href="https://scholar.google.com/citations?user=2IRfuAcAAAAJ&amp;hl=en" target="_blank" rel="noopener">Scholar</a></li>
-      <li><a href="https://github.com/MayeshMohapatra" target="_blank" rel="noopener">GitHub</a></li>
-      <li><a href="https://www.linkedin.com/in/mayesh-mohapatra/" target="_blank" rel="noopener">LinkedIn</a></li>
-    </ul>
   </div>
 </section>
 

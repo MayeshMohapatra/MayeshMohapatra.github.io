@@ -630,6 +630,50 @@
 
   var DEFS = { agents: agents, heart: heart, diffusion: diffusion, splat: splat, cyclone: cyclone };
 
+  /* ═════════════ hero · the five figures on a loop ═════════════ */
+  var MONT = [
+    { key: 'agents', n: 5, label: 'Agentic research loop', href: '#r-agents' },
+    { key: 'heart', n: 3, label: 'MRI slices to 3D heart', href: '#r-cardiac' },
+    { key: 'diffusion', n: 4, label: 'Conditional diffusion', href: '#r-diffusion' },
+    { key: 'splat', n: 4, label: 'Gaussian avatar', href: '#r-humans' },
+    { key: 'cyclone', n: 7, label: 'Cyclone tracking', href: '#r-cyclone' }
+  ];
+  var STEP_S = 1.1, END_S = 2.4, FADE_S = 0.4;
+  var MDUR = MONT.map(function (m) { return (m.n - 1) * STEP_S + END_S; });
+  var MTOTAL = MDUR.reduce(function (a, b) { return a + b; }, 0);
+  DEFS.montage = {
+    ambient: true,
+    init: function () { return { subs: [], idx: -1, cap: null }; },
+    draw: function (ctx, w, h, p, t, S) {
+      var i = 1, tt = 0, lp;
+      if (reduce) { lp = MONT[i].n - 1; }
+      else {
+        tt = t % MTOTAL; i = 0;
+        while (i < MONT.length - 1 && tt > MDUR[i]) { tt -= MDUR[i]; i++; }
+        var k = Math.floor(tt / STEP_S);
+        lp = Math.min(MONT[i].n - 1, k + ease(clamp((tt - k * STEP_S) / (STEP_S * 0.75))));
+      }
+      var m = MONT[i];
+      if (!S.subs[i]) S.subs[i] = DEFS[m.key].init();
+      if (m.key === 'diffusion') S.subs[i].cond = Math.floor(t / MTOTAL) % 3;
+      ctx.save();
+      DEFS[m.key].draw(ctx, w, h, lp, t, S.subs[i]);
+      ctx.restore();
+      if (!reduce) {
+        var a = Math.min(clamp(tt / FADE_S), clamp((MDUR[i] - tt) / FADE_S));
+        if (a < 1) {
+          ctx.save(); ctx.globalCompositeOperation = 'destination-out';
+          ctx.fillStyle = 'rgba(0,0,0,' + (1 - a) + ')'; ctx.fillRect(0, 0, w, h); ctx.restore();
+        }
+      }
+      if (S.cap && S.idx !== i) {
+        S.idx = i;
+        var dots = MONT.map(function (_, j) { return '<i' + (j === i ? ' class="on"' : '') + '></i>'; }).join('');
+        S.cap.innerHTML = '<a href="' + m.href + '">Fig. ' + (i + 1) + ' · ' + m.label + '</a><span class="hero-dots" aria-hidden="true">' + dots + '</span>';
+      }
+    }
+  };
+
   /* ═════════════ engine ═════════════ */
   var HOLD = 1.4, SPEED = 1.05;
   var figs = [], running = false, last = 0;
@@ -728,7 +772,10 @@
     readColors();
     document.querySelectorAll('.fig[data-fig]').forEach(function (el) {
       var def = DEFS[el.getAttribute('data-fig')];
-      if (def) figs.push(new Fig(el, def));
+      if (!def) return;
+      var f = new Fig(el, def);
+      if (def === DEFS.montage) f.state.cap = el.querySelector('.hero-cap');
+      figs.push(f);
     });
     var ro = new ResizeObserver(function (entries) {
       entries.forEach(function (e) { figs.forEach(function (f) { if (f.canvas === e.target) f.resize(); }); });

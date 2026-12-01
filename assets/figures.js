@@ -669,7 +669,7 @@
       if (S.cap && S.idx !== i) {
         S.idx = i;
         var dots = MONT.map(function (_, j) { return '<i' + (j === i ? ' class="on"' : '') + '></i>'; }).join('');
-        S.cap.innerHTML = '<a href="' + m.href + '">Fig. ' + (i + 1) + ' · ' + m.label + '</a><span class="hero-dots" aria-hidden="true">' + dots + '</span>';
+        S.cap.innerHTML = '<a href="' + m.href + '">' + m.label + '</a><span class="hero-dots" aria-hidden="true">' + dots + '</span>';
       }
     }
   };

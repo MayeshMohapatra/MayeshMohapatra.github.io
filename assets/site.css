@@ -97,12 +97,17 @@ a:hover { color: var(--accent-ink); text-decoration-color: currentColor; }
   margin-bottom: 28px;
 }
 .lede {
-  font-size: clamp(22px, 2.4vw, 27px);
-  line-height: 1.38;
-  max-width: 30em;
+  font-size: clamp(21px, 2.1vw, 24px);
+  line-height: 1.4;
+  max-width: 26em;
   letter-spacing: -0.005em;
-  margin-bottom: 28px;
+  margin-bottom: 32px;
 }
+.now { border-top: 1px solid var(--rule); font-family: var(--sans); font-size: 15.5px; line-height: 1.55; }
+.now > div { display: grid; grid-template-columns: 72px 1fr; gap: 16px; padding: 12px 0; border-bottom: 1px solid var(--rule); }
+.now dt { font-family: var(--mono); font-size: 12px; color: var(--ink-3); padding-top: 3px; }
+.now dd { color: var(--ink-2); max-width: 34em; }
+.now .dot { display: inline-block; width: 7px; height: 7px; border-radius: 50%; background: var(--accent); margin-right: 8px; transform: translateY(-1px); }
 .intro-grid { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 56px; align-items: start; }
 .intro-body { max-width: 38em; color: var(--ink-2); }
 .hero-fig { position: static; margin-top: 6px; }
@@ -114,10 +119,8 @@ a:hover { color: var(--accent-ink); text-decoration-color: currentColor; }
 .hero-dots i { width: 6px; height: 6px; border-radius: 50%; background: var(--rule); transition: background .3s; }
 .hero-dots i.on { background: var(--accent); }
 .intro-body p + p { margin-top: 16px; }
-.status { font-family: var(--sans); font-size: 15px; color: var(--ink); display: flex; gap: 10px; align-items: baseline; }
-.status .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--accent); flex: none; transform: translateY(-1px); }
 
-.links { display: flex; flex-wrap: wrap; gap: 6px 22px; margin-top: 28px; font-family: var(--sans); font-size: 15px; font-weight: 500; }
+.links { display: flex; flex-wrap: wrap; gap: 6px 22px; margin-top: 24px; font-family: var(--mono); font-size: 13px; }
 .links a { text-decoration-color: var(--ink-3); }
 
 .skills {

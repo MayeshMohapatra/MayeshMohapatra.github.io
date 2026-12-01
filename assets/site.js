@@ -29,4 +29,14 @@
     });
   }, { rootMargin: '-45% 0px -50% 0px' });
   Object.keys(links).forEach(function (id) { var s = document.getElementById(id); if (s) io.observe(s); });
+
+  // draw the skill icons in once they scroll into view
+  var sk = document.querySelector('.skills');
+  if (sk && 'IntersectionObserver' in window) {
+    sk.classList.add('anim');
+    var so = new IntersectionObserver(function (es) {
+      if (es[0].isIntersecting) { sk.classList.add('in'); so.disconnect(); }
+    }, { threshold: 0.4 });
+    so.observe(sk);
+  }
 })();

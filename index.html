@@ -50,9 +50,9 @@
   <h1>Mayesh Mohapatra</h1>
   <div class="intro-grid">
     <div class="intro-text">
-      <p class="lede">Computer vision and AI agents for scientific data: bird photographs, cardiac MRI, satellite infrared.</p>
+      <p class="lede">Computer vision and AI agents for scientific data: bird photographs, single-camera video of people, satellite infrared.</p>
       <dl class="now">
-        <div><dt>Now</dt><dd>M.S. Computer Science at Texas A&amp;M, graduating May 2027. Research on vision and agentic AI for biodiversity, diffusion models, 3D humans, and 3D hearts from MRI.</dd></div>
+        <div><dt>Now</dt><dd>M.S. Computer Science at Texas A&amp;M, graduating May 2027. Research on vision and agentic AI for biodiversity, diffusion models and 3D humans.</dd></div>
         <div><dt>Before</dt><dd>Two years at IISc and ISRO. Built a cyclone detector for INSAT-3D imagery that is now used for near-real-time monitoring.</dd></div>
         <div><dt>Next</dt><dd><span class="dot" aria-hidden="true"></span>Looking for full-time roles in AI research, applied AI or ML engineering from mid-2027.</dd></div>
       </dl>
@@ -64,7 +64,7 @@
         <li><a href="https://www.linkedin.com/in/mayesh-mohapatra/" target="_blank" rel="noopener">LinkedIn</a></li>
       </ul>
     </div>
-    <figure class="fig hero-fig" data-fig="montage" aria-label="Animated sketches of the five research threads">
+    <figure class="fig hero-fig" data-fig="montage" aria-label="Animated sketches of the four research threads">
       <div class="fig-stage"><canvas aria-hidden="true"></canvas></div>
       <figcaption class="hero-cap"><a href="#research">Research figures</a></figcaption>
     </figure>
@@ -99,7 +99,7 @@
   <div class="wrap">
     <header class="block-head">
       <h2>Research</h2>
-      <p>Five threads. Click through a figure&rsquo;s steps, or let it play.</p>
+      <p>Four threads. Click through a figure&rsquo;s steps, or let it play.</p>
     </header>
 
     <!-- 1. agentic -->
@@ -131,38 +131,9 @@
       </figure>
     </article>
 
-    <!-- 2. cardiac -->
-    <article class="case" id="r-cardiac">
-      <div class="case-text">
-        <p class="eyebrow">02 · Biomedical 3D vision · Jul 2026 – now</p>
-        <h3>3D cardiac shape from routine MRI</h3>
-        <p>A clinical cardiac MRI gives a handful of 2D slices with large gaps between them, not a 3D heart. NeuralMRI fits a continuous implicit surface to those sparse contours, which gives full 3D geometry from scans that hospitals already take.</p>
-        <ul class="did">
-          <li>Developed NeuralMRI, a three-stage pipeline that recovers 3D cardiac geometry from sparse 2D MRI slices with implicit shape representations (signed distance functions, occupancy networks) under full, partial and self-supervision, across ~500 scans.</li>
-          <li>Automated segmentation of the cardiac cavities (ventricles, atria), cutting clinicians' manual annotation time by 30% across 150+ scans.</li>
-          <li>Co-first author on a study of AI-enabled 4D ultrasound for early detection of cardiac dysfunction, built on deep deformable registration (in submission).</li>
-        </ul>
-        <dl class="meta">
-          <div><dt>Where</dt><dd>Biomedical Engineering, Texas A&amp;M</dd></div>
-          <div><dt>Status</dt><dd>Accepted, <i>Annals of Biomedical Engineering</i></dd></div>
-          <div><dt>Code</dt><dd><a href="https://github.com/MayeshMohapatra/NeuralMRI" target="_blank" rel="noopener">github.com/MayeshMohapatra/NeuralMRI</a></dd></div>
-        </dl>
-      </div>
-      <figure class="fig" data-fig="heart">
-        <div class="fig-stage"><canvas aria-hidden="true"></canvas></div>
-        <div class="fig-steps" role="group" aria-label="Figure steps">
-          <button type="button" data-desc="Short-axis MRI gives separate 2D slices, each a contour of the ventricle wall with gaps in between.">2D slices</button>
-          <button type="button" data-desc="The slices are aligned into one scan, and a neural signed-distance field fills the gaps between them.">Stacked scan</button>
-          <button type="button" data-desc="Its zero level set is a smooth, continuous 3D ventricle that can be measured and simulated.">3D surface</button>
-        </div>
-        <p class="fig-desc" aria-live="polite"></p>
-        <figcaption>From 2D MRI slices to one stacked scan to a 3D ventricle surface. Illustration, not patient data.</figcaption>
-      </figure>
-    </article>
-
     <div class="minis">
       <article class="mini" id="r-diffusion">
-        <p class="eyebrow">03 · Generative modeling · Feb 2026 – now</p>
+        <p class="eyebrow">02 · Generative modeling · Feb 2026 – now</p>
         <h3>Controllable diffusion for fine-grained images</h3>
         <p class="mini-sum">Guidance and conditioning for fine-grained classes, like two warblers that differ only in a wing bar, built around how classes and traits are actually organized.</p>
         <figure class="fig" data-fig="diffusion">
@@ -196,7 +167,7 @@
       </article>
 
       <article class="mini" id="r-humans">
-        <p class="eyebrow">04 · 3D vision · Aug 2025 – now</p>
+        <p class="eyebrow">03 · 3D vision · Aug 2025 – now</p>
         <h3>Animatable 3D humans from one camera</h3>
         <p class="mini-sum">Pose4DGS adds two training-only modules to 4D Gaussian Splatting so avatars from a single video hold up in poses they never saw, at no extra render cost.</p>
         <figure class="fig" data-fig="splat">
@@ -226,7 +197,7 @@
       </article>
 
       <article class="mini" id="r-cyclone">
-        <p class="eyebrow">05 · Remote sensing · May 2023 – May 2025</p>
+        <p class="eyebrow">04 · Remote sensing · May 2023 – May 2025</p>
         <h3>Cyclone detection on satellite infrared</h3>
         <p class="mini-sum">At IISc and ISRO I replaced a 3&ndash;4 hour numerical solver with a model that finds a cyclone&rsquo;s center and intensity on INSAT-3D infrared imagery in under 10 ms. It is now used for near-real-time monitoring.</p>
         <figure class="fig" data-fig="cyclone">
@@ -280,19 +251,6 @@
           <li>Leading side-information-conditioned diffusion for ecological imagery; building trait-fidelity evaluation with fine-grained classifiers on CUB and expert assessment.</li>
           <li>Co-developing Hierarchically Decomposed Guidance (HDG) for fine-grained conditional generation.</li>
           <li>Built a monocular 3D athlete-reconstruction pipeline (Human3R, VGGT, DeepLabv3) and cut its latency 40% with mixed precision and INT8.</li>
-        </ul>
-      </details>
-
-      <details class="role">
-        <summary>
-          <span class="role-title">Graduate Researcher, Biomedical 3D Vision</span>
-          <span class="role-org">Texas A&amp;M University, Biomedical Engineering</span>
-          <span class="role-when">Jul 2026 – now</span>
-        </summary>
-        <ul>
-          <li>Developed NeuralMRI (accepted, <i>Annals of Biomedical Engineering</i>), recovering 3D cardiac geometry from sparse 2D MRI slices with implicit shape representations.</li>
-          <li>Automated cardiac-cavity segmentation, cutting manual annotation time 30% across 150+ scans.</li>
-          <li>Co-first author on an AI-enabled 4D-ultrasound cardiac study (in submission).</li>
         </ul>
       </details>
 
@@ -414,11 +372,6 @@
 
     <ol class="pubs">
       <li>
-        <p class="pub-venue">Annals of Biomedical Engineering <span class="tag">Accepted</span></p>
-        <p class="pub-title">AI-Enabled Cardiac Shape Reconstruction from Routine Magnetic Resonance Imaging</p>
-        <p class="pub-authors">T. Mukherjee, N. Gautam, <b>M. Mohapatra</b>, et al.</p>
-      </li>
-      <li>
         <p class="pub-venue">IEEE IGARSS 2025 · Brisbane</p>
         <p class="pub-title"><a href="https://www.2025.ieeeigarss.org/view_paper.php?PaperNum=6077&amp;SessionID=1068" target="_blank" rel="noopener">Comparative Analysis of Deep Learning Models for Cyclone Detection and Localisation on Infrared Satellite Images</a></p>
         <p class="pub-authors">A. Agrawal*, <b>M. Mohapatra</b>*, et al.</p>
@@ -434,7 +387,7 @@
         <p class="pub-authors"><b>M. Mohapatra</b>, A. Phukan, V. Madisetti</p>
       </li>
     </ol>
-    <p class="pubs-note">Also in review: a first-author paper on computer vision for biodiversity science, and a co-first-author study on AI-enabled 4D cardiac ultrasound.</p>
+    <p class="pubs-note">Also in review: a first-author paper on computer vision for biodiversity science.</p>
   </div>
 </section>
 

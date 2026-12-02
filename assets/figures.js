@@ -630,10 +630,9 @@
 
   var DEFS = { agents: agents, heart: heart, diffusion: diffusion, splat: splat, cyclone: cyclone };
 
-  /* ═════════════ hero · the five figures on a loop ═════════════ */
+  /* ═════════════ hero · the research figures on a loop ═════════════ */
   var MONT = [
     { key: 'agents', n: 5, label: 'Agentic research loop', href: '#r-agents' },
-    { key: 'heart', n: 3, label: 'MRI slices to 3D heart', href: '#r-cardiac' },
     { key: 'diffusion', n: 4, label: 'Conditional diffusion', href: '#r-diffusion' },
     { key: 'splat', n: 4, label: 'Gaussian avatar', href: '#r-humans' },
     { key: 'cyclone', n: 7, label: 'Cyclone tracking', href: '#r-cyclone' }
